@@ -5,6 +5,10 @@ dataset 891: 0 = no reported diabetes; 1 = reported prediabetes or diabetes.
 This is not diagnosis, onset forecasting, or clinical advice. No new patient
 data collection, accounts, payments, or deployment is part of this build.
 
+## Current pipeline
+
+![Research pipeline: audited UCI survey data, train-only modeling, validation routing, and a freeze gate that still blocks final test and live predictions.](docs/pipeline.svg)
+
 ## Environment and checks
 
 Run from repository root in PowerShell:
