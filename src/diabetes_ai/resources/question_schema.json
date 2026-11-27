@@ -1,0 +1,414 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "metadata_sha256",
+    "definition_scope",
+    "target",
+    "id_columns",
+    "forbidden_feature_columns",
+    "features",
+    "question_sets",
+    "counting"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "dataset_id": {
+      "const": 891
+    },
+    "metadata_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "definition_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature_name",
+        "allowed_codes",
+        "source_definition",
+        "citation",
+        "binary_mapping",
+        "class_meaning"
+      ],
+      "properties": {
+        "feature_name": {
+          "const": "Diabetes_binary"
+        },
+        "allowed_codes": {
+          "const": [
+            0,
+            1
+          ]
+        },
+        "source_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation": {
+          "type": "string",
+          "format": "uri"
+        },
+        "binary_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "0",
+            "1"
+          ],
+          "properties": {
+            "0": {
+              "const": 0
+            },
+            "1": {
+              "const": 1
+            }
+          }
+        },
+        "class_meaning": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "0",
+            "1"
+          ],
+          "properties": {
+            "0": {
+              "type": "string",
+              "minLength": 1
+            },
+            "1": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "id_columns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "forbidden_feature_columns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feature_name",
+          "source_definition",
+          "citations",
+          "display_wording",
+          "type",
+          "allowed_codes",
+          "human_answer_mapping",
+          "units",
+          "missing_answer_policy",
+          "prompt_cost",
+          "verification"
+        ],
+        "properties": {
+          "feature_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "locator"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "display_wording": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "enum": [
+              "binary",
+              "ordinal",
+              "integer"
+            ]
+          },
+          "allowed_codes": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "minimum",
+                  "maximum"
+                ],
+                "properties": {
+                  "minimum": {
+                    "type": "integer"
+                  },
+                  "maximum": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "human_answer_mapping": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "units": {
+            "type": "string",
+            "minLength": 1
+          },
+          "missing_answer_policy": {
+            "const": "incomplete"
+          },
+          "prompt_cost": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "feature_questions",
+              "actual_prompts"
+            ],
+            "properties": {
+              "feature_questions": {
+                "const": 1
+              },
+              "actual_prompts": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "proposed_height_weight_prompts": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "unresolved"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "verified",
+                  "unresolved"
+                ]
+              },
+              "unresolved": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "verification": {
+                  "properties": {
+                    "status": {
+                      "const": "verified"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "display_wording": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "human_answer_mapping": {
+                  "type": "object",
+                  "minProperties": 1
+                },
+                "prompt_cost": {
+                  "properties": {
+                    "actual_prompts": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "verification": {
+                  "properties": {
+                    "unresolved": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "verification": {
+                  "properties": {
+                    "unresolved": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "question_sets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full",
+        "f5",
+        "f10",
+        "follow_up"
+      ],
+      "properties": {
+        "full": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "f5": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "f10": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "follow_up": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "counting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature_questions",
+        "actual_prompts"
+      ],
+      "properties": {
+        "feature_questions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actual_prompts": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared versioned UCI question schema; unresolved encodings explicitly nullable"
+}

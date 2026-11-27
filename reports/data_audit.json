@@ -1,0 +1,368 @@
+{
+  "cleaned": {
+    "bytes": 34042654,
+    "path": "data/processed/cleaned_9f71fda9d4ae5f48.csv",
+    "sha256": "b9ceea04296f5073782348ff7f42c722b7ace67e63f636441598dc5911f90a34"
+  },
+  "configuration_sha256": "55d6a5b5c7986236aead2bd25e0966e3b36e23e394d779f8762930a91ffaa717",
+  "dataset_id": 891,
+  "findings": {
+    "actual_columns": [
+      "ID",
+      "Diabetes_binary",
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "actual_target_value_counts": {
+      "0": 218334,
+      "1": 35346
+    },
+    "binary_label_counts": {
+      "0": 218334,
+      "1": 35346
+    },
+    "cleaning": {
+      "class_counts_after": {
+        "0": 218334,
+        "1": 35346
+      },
+      "class_counts_before": {
+        "0": 218334,
+        "1": 35346
+      },
+      "dropped_rows": 0,
+      "policy": "No row removal, imputation, balancing, deduplication, extreme clipping, or rescaling. Validate and serialize integer-valued codes; add stable lineage ID.",
+      "rows_after": 253680,
+      "rows_before": 253680
+    },
+    "columns": {
+      "Age": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 13.0,
+        "minimum": 1.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "AnyHealthcare": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "BMI": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 98.0,
+        "minimum": 12.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "CholCheck": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "Diabetes_binary": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "DiffWalk": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "Education": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 6.0,
+        "minimum": 1.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "Fruits": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "GenHlth": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 5.0,
+        "minimum": 1.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "HeartDiseaseorAttack": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "HighBP": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "HighChol": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "HvyAlcoholConsump": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "Income": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 8.0,
+        "minimum": 1.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "MentHlth": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 30.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "NoDocbcCost": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "PhysActivity": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "PhysHlth": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 30.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "Sex": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "Smoker": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "Stroke": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      },
+      "Veggies": {
+        "illegal_codes": 0,
+        "illegal_value_counts": {},
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "missing": 0,
+        "non_finite": 0,
+        "non_numeric": 0
+      }
+    },
+    "duplicate_feature_vectors_after_first": 25772,
+    "duplicate_observations_after_first": 24206,
+    "eligible_questionnaire_features": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "id_audit": {
+      "ID": {
+        "duplicated_after_first": 0,
+        "missing": 0,
+        "sequential_zero_based": true,
+        "unique": 253680
+      }
+    },
+    "mismatches": [
+      "UCI narrative says 35 features, while its structured metadata and actual file expose 21 inputs",
+      "UCI narrative/class-label prose describes three statuses; actual downloaded target is binary 0/1",
+      "UCI mental/physical-health descriptions say 1-30; actual file includes valid zero-day answers",
+      "UCI links a 2014 BRFSS page while its external source is commonly labeled 2015; exact upstream year/recipe remains unresolved"
+    ],
+    "modeling_features": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "ready_for_split": true,
+    "repeated_respondents_confirmed": null,
+    "respondent_id_column": null,
+    "rows_in_duplicate_observations": 35575,
+    "shape": [
+      253680,
+      23
+    ],
+    "target": "Diabetes_binary",
+    "unresolved_questionnaire_features": [
+      "BMI",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump"
+    ]
+  },
+  "manifest_version": "1.0.0",
+  "metadata": {
+    "bytes": 7386,
+    "path": "data/raw/uci891_metadata.json",
+    "sha256": "15cdeccc6e8c979b9e06ff320aa0850c25aba1bc55fe167bb0fd80fdeb55bf1f"
+  },
+  "questions": {
+    "bytes": 25176,
+    "path": "config/questions.yaml",
+    "sha256": "2434e630c95ab3eb943c24547ca84e651edffd48ac3d0984986eede1d0afaf33"
+  },
+  "raw": {
+    "bytes": 13494568,
+    "path": "data/raw/uci891_data.csv",
+    "sha256": "9f71fda9d4ae5f4878c99b9233b6a16accfa9a17c194116a6b78100540934964"
+  },
+  "retrieved_at_utc": "2026-10-05T10:08:15.026938+00:00",
+  "row_id_algorithm": "uci891:<complete_raw_csv_sha256>:<zero_based_original_row_position_9_digits>",
+  "source_kind": "real_uci_download",
+  "source_manifest": {
+    "bytes": 863,
+    "path": "data/raw/source_manifest.json",
+    "sha256": "6081086783c1d7457c6cfaeed8a0b6056de2214b75254a3091e389739ea0dfbf"
+  },
+  "source_url": "https://archive.ics.uci.edu/static/public/891/data.csv",
+  "versions": {
+    "diabetes_ai": "0.1.0",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "joblib": "1.5.3",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "pytest": "9.1.1",
+      "scikit-learn": "1.7.2"
+    },
+    "python": "3.14.7"
+  }
+}

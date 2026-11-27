@@ -1,0 +1,33 @@
+.env
+.agent
+.agents
+.md
+
+# Local environments, caches, build output, secrets
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.streamlit/secrets.toml
+
+# Keep directory placeholders; data and fitted artifacts stay local.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+*.joblib
+*.pkl
+*.pickle

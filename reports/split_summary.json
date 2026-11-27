@@ -1,0 +1,31 @@
+{
+  "actual_proportions": {
+    "test": 0.15,
+    "train": 0.7,
+    "validation": 0.15
+  },
+  "manifest_sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2",
+  "partition_counts": {
+    "test": {
+      "class_counts": {
+        "0": 32750,
+        "1": 5302
+      },
+      "rows": 38052
+    },
+    "train": {
+      "class_counts": {
+        "0": 152834,
+        "1": 24742
+      },
+      "rows": 177576
+    },
+    "validation": {
+      "class_counts": {
+        "0": 32750,
+        "1": 5302
+      },
+      "rows": 38052
+    }
+  }
+}

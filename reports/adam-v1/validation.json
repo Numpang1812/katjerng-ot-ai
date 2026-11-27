@@ -1,0 +1,828 @@
+{
+  "experiment_id": "adam-v1",
+  "inputs": {
+    "baseline_training": {
+      "bytes": 6060,
+      "path": "models/core-v1-training/training_manifest.json",
+      "sha256": "bf0e3372e6db90a1208701654c23f0117f67fda72d42b9f43799f976b1087ca3"
+    },
+    "baseline_validation": {
+      "bytes": 123130,
+      "path": "reports/core-v1-training/validation.json",
+      "sha256": "fda306f9d0b7f9c481e2b12483ab70b3c2d5c646f356c8dae9b0abff49324972"
+    },
+    "calibration": {
+      "cv_folds": 5,
+      "fit_partition": "train_only",
+      "method": "sigmoid"
+    },
+    "code_sha256": "eaba5fd22e78fa11615cf2c6da570110847a0b9308045d0b06b0e5fcb6122f5d",
+    "configuration": {
+      "bytes": 2992,
+      "path": "config/experiment_train.yaml",
+      "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+    },
+    "configuration_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+    "cv_folds": 5,
+    "hyperparameter_grid": [
+      {
+        "alpha": 0.001,
+        "hidden_layer_sizes": [
+          32
+        ]
+      },
+      {
+        "alpha": 0.001,
+        "hidden_layer_sizes": [
+          64,
+          32
+        ]
+      }
+    ],
+    "optimizer": {
+      "activation": "relu",
+      "batch_size": 512,
+      "early_stopping": false,
+      "learning_rate_init": 0.001,
+      "max_iter": 40,
+      "n_iter_no_change": 5,
+      "solver": "adam",
+      "tol": 0.0003
+    },
+    "seed": 42,
+    "split": {
+      "bytes": 3521,
+      "path": "data/processed/split_manifest.json",
+      "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+    },
+    "versions": {
+      "diabetes_ai": "0.1.0",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "joblib": "1.5.3",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "pytest": "9.1.1",
+        "scikit-learn": "1.7.2"
+      },
+      "python": "3.14.7"
+    }
+  },
+  "partition": "validation",
+  "prevalence": 0.1393356459581625,
+  "results": {
+    "f10": {
+      "average_precision_difference": 0.0008618462431536633,
+      "baseline": "random_forest/f10",
+      "baseline_average_precision": 0.3713946003721553,
+      "metrics": {
+        "actual_prompts": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "average_precision": 0.372256446615309,
+        "brier_score": 0.10330095381799353,
+        "confusion": {
+          "fn": 1539,
+          "fp": 8677,
+          "tn": 24073,
+          "tp": 3763
+        },
+        "false_positive_rate": 0.26494656488549617,
+        "feature_questions": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "precision": 0.302491961414791,
+        "recall": 0.7097321765371558,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.051216498359538114,
+            "lower": 0.0,
+            "mean_predicted_score": 0.05832169000717779,
+            "rows": 23469,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.17851815017404277,
+            "lower": 0.1,
+            "mean_predicted_score": 0.138135469948996,
+            "rows": 6033,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.2798913043478261,
+            "lower": 0.2,
+            "mean_predicted_score": 0.23908021584756375,
+            "rows": 4048,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.35370611183355005,
+            "lower": 0.3,
+            "mean_predicted_score": 0.34689434811303316,
+            "rows": 1538,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.4251412429378531,
+            "lower": 0.4,
+            "mean_predicted_score": 0.44748418750239854,
+            "rows": 1416,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.4528101802757158,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5434262133457223,
+            "rows": 943,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.49213483146067416,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6437551808470595,
+            "rows": 445,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": 0.610062893081761,
+            "lower": 0.7,
+            "mean_predicted_score": 0.7216567918671252,
+            "rows": 159,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": 1.0,
+            "lower": 0.8,
+            "mean_predicted_score": 0.8338761407361892,
+            "rows": 1,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "model": {
+        "artifact": {
+          "bytes": 1443948,
+          "path": "models/adam-v1/adam_f10.joblib",
+          "sha256": "f91d4b794ea7f75e56d5f8f61d520dc90486c6019c8776c20a10cca944b978e9"
+        },
+        "epoch_cap_warnings": 0,
+        "features": [
+          "GenHlth",
+          "HighBP",
+          "HighChol",
+          "Income",
+          "DiffWalk",
+          "PhysHlth",
+          "CholCheck",
+          "HeartDiseaseorAttack",
+          "MentHlth",
+          "Education"
+        ],
+        "fit_partition": "train_only",
+        "inputs": {
+          "baseline_training": {
+            "bytes": 6060,
+            "path": "models/core-v1-training/training_manifest.json",
+            "sha256": "bf0e3372e6db90a1208701654c23f0117f67fda72d42b9f43799f976b1087ca3"
+          },
+          "baseline_validation": {
+            "bytes": 123130,
+            "path": "reports/core-v1-training/validation.json",
+            "sha256": "fda306f9d0b7f9c481e2b12483ab70b3c2d5c646f356c8dae9b0abff49324972"
+          },
+          "calibration": {
+            "cv_folds": 5,
+            "fit_partition": "train_only",
+            "method": "sigmoid"
+          },
+          "code_sha256": "eaba5fd22e78fa11615cf2c6da570110847a0b9308045d0b06b0e5fcb6122f5d",
+          "configuration": {
+            "bytes": 2992,
+            "path": "config/experiment_train.yaml",
+            "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+          },
+          "configuration_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+          "cv_folds": 5,
+          "hyperparameter_grid": [
+            {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                32
+              ]
+            },
+            {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                64,
+                32
+              ]
+            }
+          ],
+          "optimizer": {
+            "activation": "relu",
+            "batch_size": 512,
+            "early_stopping": false,
+            "learning_rate_init": 0.001,
+            "max_iter": 40,
+            "n_iter_no_change": 5,
+            "solver": "adam",
+            "tol": 0.0003
+          },
+          "seed": 42,
+          "split": {
+            "bytes": 3521,
+            "path": "data/processed/split_manifest.json",
+            "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+          },
+          "versions": {
+            "diabetes_ai": "0.1.0",
+            "packages": {
+              "PyYAML": "6.0.3",
+              "joblib": "1.5.3",
+              "numpy": "2.5.3",
+              "pandas": "3.0.5",
+              "pytest": "9.1.1",
+              "scikit-learn": "1.7.2"
+            },
+            "python": "3.14.7"
+          }
+        },
+        "refit_epochs": 10,
+        "search": [
+          {
+            "fold_ap": [
+              0.36671897900115047,
+              0.371329724419456,
+              0.3769216098480262,
+              0.3717087803516004,
+              0.3671511694466011
+            ],
+            "hyperparameters": {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                32
+              ]
+            },
+            "mean_ap": 0.3707660526133668
+          },
+          {
+            "fold_ap": [
+              0.37169428334102383,
+              0.37708991936512665,
+              0.3795979050403744,
+              0.37355922588345275,
+              0.3678022609499252
+            ],
+            "hyperparameters": {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                64,
+                32
+              ]
+            },
+            "mean_ap": 0.3739487189159806
+          }
+        ],
+        "training_rows": 177576,
+        "winner": {
+          "fold_ap": [
+            0.37169428334102383,
+            0.37708991936512665,
+            0.3795979050403744,
+            0.37355922588345275,
+            0.3678022609499252
+          ],
+          "hyperparameters": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              64,
+              32
+            ]
+          },
+          "mean_ap": 0.3739487189159806
+        }
+      },
+      "threshold": {
+        "precision": 0.302491961414791,
+        "recall": 0.7097321765371558,
+        "recall_floor_met": true,
+        "threshold": 0.12
+      }
+    },
+    "f5": {
+      "average_precision_difference": 0.0021954889546306755,
+      "baseline": "random_forest/f5",
+      "baseline_average_precision": 0.35910730945171737,
+      "metrics": {
+        "actual_prompts": {
+          "histogram": {
+            "5": 38052
+          },
+          "mean": 5.0
+        },
+        "average_precision": 0.36130279840634805,
+        "brier_score": 0.10381910616692956,
+        "confusion": {
+          "fn": 1546,
+          "fp": 9001,
+          "tn": 23749,
+          "tp": 3756
+        },
+        "false_positive_rate": 0.27483969465648855,
+        "feature_questions": {
+          "histogram": {
+            "5": 38052
+          },
+          "mean": 5.0
+        },
+        "precision": 0.2944265893235087,
+        "recall": 0.7084119200301773,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.04917959293463642,
+            "lower": 0.0,
+            "mean_predicted_score": 0.05858580423407555,
+            "rows": 22306,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.17048489107519324,
+            "lower": 0.1,
+            "mean_predicted_score": 0.13419881907578088,
+            "rows": 7115,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.2713196760362077,
+            "lower": 0.2,
+            "mean_predicted_score": 0.24526987468343203,
+            "rows": 4198,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.35441176470588237,
+            "lower": 0.3,
+            "mean_predicted_score": 0.34611605615074675,
+            "rows": 1360,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.4116347569955817,
+            "lower": 0.4,
+            "mean_predicted_score": 0.4336495465050188,
+            "rows": 1358,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.4424695977549111,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5468515029809513,
+            "rows": 1069,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.5247678018575851,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6266133714777389,
+            "rows": 646,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.7,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.8,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "model": {
+        "artifact": {
+          "bytes": 1363500,
+          "path": "models/adam-v1/adam_f5.joblib",
+          "sha256": "ca0139a1ae35fccda80f10b35ee7cc57b6cf5c51fed267212e2ce951bb942328"
+        },
+        "epoch_cap_warnings": 0,
+        "features": [
+          "GenHlth",
+          "HighBP",
+          "HighChol",
+          "Income",
+          "DiffWalk"
+        ],
+        "fit_partition": "train_only",
+        "inputs": {
+          "baseline_training": {
+            "bytes": 6060,
+            "path": "models/core-v1-training/training_manifest.json",
+            "sha256": "bf0e3372e6db90a1208701654c23f0117f67fda72d42b9f43799f976b1087ca3"
+          },
+          "baseline_validation": {
+            "bytes": 123130,
+            "path": "reports/core-v1-training/validation.json",
+            "sha256": "fda306f9d0b7f9c481e2b12483ab70b3c2d5c646f356c8dae9b0abff49324972"
+          },
+          "calibration": {
+            "cv_folds": 5,
+            "fit_partition": "train_only",
+            "method": "sigmoid"
+          },
+          "code_sha256": "eaba5fd22e78fa11615cf2c6da570110847a0b9308045d0b06b0e5fcb6122f5d",
+          "configuration": {
+            "bytes": 2992,
+            "path": "config/experiment_train.yaml",
+            "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+          },
+          "configuration_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+          "cv_folds": 5,
+          "hyperparameter_grid": [
+            {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                32
+              ]
+            },
+            {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                64,
+                32
+              ]
+            }
+          ],
+          "optimizer": {
+            "activation": "relu",
+            "batch_size": 512,
+            "early_stopping": false,
+            "learning_rate_init": 0.001,
+            "max_iter": 40,
+            "n_iter_no_change": 5,
+            "solver": "adam",
+            "tol": 0.0003
+          },
+          "seed": 42,
+          "split": {
+            "bytes": 3521,
+            "path": "data/processed/split_manifest.json",
+            "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+          },
+          "versions": {
+            "diabetes_ai": "0.1.0",
+            "packages": {
+              "PyYAML": "6.0.3",
+              "joblib": "1.5.3",
+              "numpy": "2.5.3",
+              "pandas": "3.0.5",
+              "pytest": "9.1.1",
+              "scikit-learn": "1.7.2"
+            },
+            "python": "3.14.7"
+          }
+        },
+        "refit_epochs": 9,
+        "search": [
+          {
+            "fold_ap": [
+              0.3571427726520325,
+              0.36807672003592307,
+              0.3700675982576597,
+              0.35768844774816194,
+              0.35900301820828806
+            ],
+            "hyperparameters": {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                32
+              ]
+            },
+            "mean_ap": 0.36239571138041304
+          },
+          {
+            "fold_ap": [
+              0.35560802728733665,
+              0.3672137395842559,
+              0.36867239079120917,
+              0.35825922248491116,
+              0.35926670869713384
+            ],
+            "hyperparameters": {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                64,
+                32
+              ]
+            },
+            "mean_ap": 0.36180401776896937
+          }
+        ],
+        "training_rows": 177576,
+        "winner": {
+          "fold_ap": [
+            0.3571427726520325,
+            0.36807672003592307,
+            0.3700675982576597,
+            0.35768844774816194,
+            0.35900301820828806
+          ],
+          "hyperparameters": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              32
+            ]
+          },
+          "mean_ap": 0.36239571138041304
+        }
+      },
+      "threshold": {
+        "precision": 0.2944265893235087,
+        "recall": 0.7084119200301773,
+        "recall_floor_met": true,
+        "threshold": 0.12
+      }
+    },
+    "full": {
+      "average_precision_difference": 0.002254863625198167,
+      "baseline": "random_forest/full",
+      "baseline_average_precision": 0.4224029857589226,
+      "metrics": {
+        "actual_prompts": null,
+        "average_precision": 0.42465784938412077,
+        "brier_score": 0.09909640246973844,
+        "confusion": {
+          "fn": 1496,
+          "fp": 7383,
+          "tn": 25367,
+          "tp": 3806
+        },
+        "false_positive_rate": 0.22543511450381679,
+        "feature_questions": {
+          "histogram": {
+            "21": 38052
+          },
+          "mean": 21.0
+        },
+        "precision": 0.34015550987577087,
+        "recall": 0.7178423236514523,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.04493268357148757,
+            "lower": 0.0,
+            "mean_predicted_score": 0.05591909958903262,
+            "rows": 24214,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.1892319873317498,
+            "lower": 0.1,
+            "mean_predicted_score": 0.14108549340318396,
+            "rows": 6315,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.30531473803241616,
+            "lower": 0.2,
+            "mean_predicted_score": 0.245660615980637,
+            "rows": 2653,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.36548831635710005,
+            "lower": 0.3,
+            "mean_predicted_score": 0.3458551950716983,
+            "rows": 1669,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.47345132743362833,
+            "lower": 0.4,
+            "mean_predicted_score": 0.4488583403894171,
+            "rows": 1130,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.4425087108013937,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5471729459611128,
+            "rows": 861,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.48713550600343053,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6445234059694696,
+            "rows": 583,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": 0.6166666666666667,
+            "lower": 0.7,
+            "mean_predicted_score": 0.7439803070605825,
+            "rows": 420,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": 0.6683673469387755,
+            "lower": 0.8,
+            "mean_predicted_score": 0.8365308006173555,
+            "rows": 196,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": 0.8181818181818182,
+            "lower": 0.9,
+            "mean_predicted_score": 0.9083092007004211,
+            "rows": 11,
+            "upper": 1.0
+          }
+        ]
+      },
+      "model": {
+        "artifact": {
+          "bytes": 1380219,
+          "path": "models/adam-v1/adam_full.joblib",
+          "sha256": "8bb4517c50b8be33c5c54bed0720acdebe07277e9d6ca20b0f08873e32a2a21d"
+        },
+        "epoch_cap_warnings": 1,
+        "features": [
+          "HighBP",
+          "HighChol",
+          "CholCheck",
+          "BMI",
+          "Smoker",
+          "Stroke",
+          "HeartDiseaseorAttack",
+          "PhysActivity",
+          "Fruits",
+          "Veggies",
+          "HvyAlcoholConsump",
+          "AnyHealthcare",
+          "NoDocbcCost",
+          "GenHlth",
+          "MentHlth",
+          "PhysHlth",
+          "DiffWalk",
+          "Sex",
+          "Age",
+          "Education",
+          "Income"
+        ],
+        "fit_partition": "train_only",
+        "inputs": {
+          "baseline_training": {
+            "bytes": 6060,
+            "path": "models/core-v1-training/training_manifest.json",
+            "sha256": "bf0e3372e6db90a1208701654c23f0117f67fda72d42b9f43799f976b1087ca3"
+          },
+          "baseline_validation": {
+            "bytes": 123130,
+            "path": "reports/core-v1-training/validation.json",
+            "sha256": "fda306f9d0b7f9c481e2b12483ab70b3c2d5c646f356c8dae9b0abff49324972"
+          },
+          "calibration": {
+            "cv_folds": 5,
+            "fit_partition": "train_only",
+            "method": "sigmoid"
+          },
+          "code_sha256": "eaba5fd22e78fa11615cf2c6da570110847a0b9308045d0b06b0e5fcb6122f5d",
+          "configuration": {
+            "bytes": 2992,
+            "path": "config/experiment_train.yaml",
+            "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+          },
+          "configuration_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+          "cv_folds": 5,
+          "hyperparameter_grid": [
+            {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                32
+              ]
+            },
+            {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                64,
+                32
+              ]
+            }
+          ],
+          "optimizer": {
+            "activation": "relu",
+            "batch_size": 512,
+            "early_stopping": false,
+            "learning_rate_init": 0.001,
+            "max_iter": 40,
+            "n_iter_no_change": 5,
+            "solver": "adam",
+            "tol": 0.0003
+          },
+          "seed": 42,
+          "split": {
+            "bytes": 3521,
+            "path": "data/processed/split_manifest.json",
+            "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+          },
+          "versions": {
+            "diabetes_ai": "0.1.0",
+            "packages": {
+              "PyYAML": "6.0.3",
+              "joblib": "1.5.3",
+              "numpy": "2.5.3",
+              "pandas": "3.0.5",
+              "pytest": "9.1.1",
+              "scikit-learn": "1.7.2"
+            },
+            "python": "3.14.7"
+          }
+        },
+        "refit_epochs": 15,
+        "search": [
+          {
+            "fold_ap": [
+              0.42613964635251284,
+              0.4313899881884834,
+              0.43027182964950184,
+              0.4268842310084527,
+              0.4278883450127342
+            ],
+            "hyperparameters": {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                32
+              ]
+            },
+            "mean_ap": 0.428514808042337
+          },
+          {
+            "fold_ap": [
+              0.42187708783415256,
+              0.4274926951684874,
+              0.4226616457136191,
+              0.40978025458504636,
+              0.4114824373043553
+            ],
+            "hyperparameters": {
+              "alpha": 0.001,
+              "hidden_layer_sizes": [
+                64,
+                32
+              ]
+            },
+            "mean_ap": 0.41865882412113214
+          }
+        ],
+        "training_rows": 177576,
+        "winner": {
+          "fold_ap": [
+            0.42613964635251284,
+            0.4313899881884834,
+            0.43027182964950184,
+            0.4268842310084527,
+            0.4278883450127342
+          ],
+          "hyperparameters": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              32
+            ]
+          },
+          "mean_ap": 0.428514808042337
+        }
+      },
+      "threshold": {
+        "precision": 0.34015550987577087,
+        "recall": 0.7178423236514523,
+        "recall_floor_met": true,
+        "threshold": 0.13
+      }
+    }
+  },
+  "rows": 38052
+}

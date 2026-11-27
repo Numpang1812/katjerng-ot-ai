@@ -1,0 +1,262 @@
+{
+  "candidates": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income"
+  ],
+  "fit_partition": "train_only",
+  "inputs": {
+    "code_sha256": "d54e1c5e529e6f18050ca287988bd3aee4278ba11eebf53c7c7375e12108765f",
+    "configuration_sha256": "55d6a5b5c7986236aead2bd25e0966e3b36e23e394d779f8762930a91ffaa717",
+    "configuration_source_sha256": "fa6b7621ab95a106a4ba60adb839d066b71e9fd21128d2b0f502ca8e0467b6d4",
+    "split": {
+      "bytes": 3521,
+      "path": "data/processed/split_manifest.json",
+      "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+    }
+  },
+  "method": "greedy forward selection, mean 3-fold logistic regression AP, audited order breaks ties",
+  "selection_rows": 40000,
+  "sets": {
+    "f10": [
+      "GenHlth",
+      "HighBP",
+      "HighChol",
+      "Income",
+      "DiffWalk",
+      "PhysHlth",
+      "CholCheck",
+      "HeartDiseaseorAttack",
+      "MentHlth",
+      "Education"
+    ],
+    "f5": [
+      "GenHlth",
+      "HighBP",
+      "HighChol",
+      "Income",
+      "DiffWalk"
+    ],
+    "follow_up": [
+      "PhysHlth",
+      "CholCheck",
+      "HeartDiseaseorAttack",
+      "MentHlth",
+      "Education"
+    ],
+    "full": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ]
+  },
+  "steps": [
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.19178638004140425,
+        "AnyHealthcare": 0.14056809224144615,
+        "CholCheck": 0.1437940067409866,
+        "DiffWalk": 0.20316866754971094,
+        "Education": 0.1782517245874999,
+        "GenHlth": 0.26200116525244893,
+        "HeartDiseaseorAttack": 0.17869147101996494,
+        "HighBP": 0.21730679464169414,
+        "HighChol": 0.1960302088860637,
+        "Income": 0.1942629350220101,
+        "MentHlth": 0.1557278402424037,
+        "NoDocbcCost": 0.14283911821313222,
+        "PhysActivity": 0.16551168406491237,
+        "PhysHlth": 0.2082155870215828,
+        "Sex": 0.14502934928295982,
+        "Smoker": 0.15317250578266758,
+        "Stroke": 0.15627935246556643
+      },
+      "selected": "GenHlth"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.3023462043853284,
+        "AnyHealthcare": 0.26603499666065195,
+        "CholCheck": 0.26669120118215117,
+        "DiffWalk": 0.27997257390349123,
+        "Education": 0.2841746913641378,
+        "HeartDiseaseorAttack": 0.2789269827978677,
+        "HighBP": 0.31453413950779235,
+        "HighChol": 0.3075492203384212,
+        "Income": 0.286338893380685,
+        "MentHlth": 0.2797525131843465,
+        "NoDocbcCost": 0.26719224656439144,
+        "PhysActivity": 0.2756420367873938,
+        "PhysHlth": 0.2741931775680366,
+        "Sex": 0.2750165945004232,
+        "Smoker": 0.27157295779485574,
+        "Stroke": 0.2690080944999594
+      },
+      "selected": "HighBP"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.3356389874676495,
+        "AnyHealthcare": 0.3181135730099483,
+        "CholCheck": 0.3184428476888384,
+        "DiffWalk": 0.32824657925218087,
+        "Education": 0.3331190508227363,
+        "HeartDiseaseorAttack": 0.3265611986710371,
+        "HighChol": 0.3419340926143521,
+        "Income": 0.3350449615225191,
+        "MentHlth": 0.32841239964604513,
+        "NoDocbcCost": 0.31933531092069234,
+        "PhysActivity": 0.3252662643635191,
+        "PhysHlth": 0.3250996928929509,
+        "Sex": 0.3250006879749708,
+        "Smoker": 0.32010388243266313,
+        "Stroke": 0.3199845674365403
+      },
+      "selected": "HighChol"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.3530846025694261,
+        "AnyHealthcare": 0.3433942896461321,
+        "CholCheck": 0.3442690974429303,
+        "DiffWalk": 0.35220251069505454,
+        "Education": 0.35614820099444217,
+        "HeartDiseaseorAttack": 0.35044757119640885,
+        "Income": 0.35642838997506104,
+        "MentHlth": 0.35132381890495235,
+        "NoDocbcCost": 0.3443511221707735,
+        "PhysActivity": 0.35008765454908414,
+        "PhysHlth": 0.34993868984044024,
+        "Sex": 0.34858837321703656,
+        "Smoker": 0.3460444611491529,
+        "Stroke": 0.34609188076838443
+      },
+      "selected": "Income"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.3555846964427334,
+        "AnyHealthcare": 0.3579812234091144,
+        "CholCheck": 0.3591634322248935,
+        "DiffWalk": 0.36065028432286406,
+        "Education": 0.3601318890954253,
+        "HeartDiseaseorAttack": 0.3601151654125874,
+        "MentHlth": 0.360008010440114,
+        "NoDocbcCost": 0.35815470604134036,
+        "PhysActivity": 0.3573275483527775,
+        "PhysHlth": 0.3594272055869552,
+        "Sex": 0.3564533481263498,
+        "Smoker": 0.3561409866301782,
+        "Stroke": 0.3584534422234285
+      },
+      "selected": "DiffWalk"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.3595134084385989,
+        "AnyHealthcare": 0.36173453040248943,
+        "CholCheck": 0.3631825028395213,
+        "Education": 0.36366500154506376,
+        "HeartDiseaseorAttack": 0.36518760524798694,
+        "MentHlth": 0.3645376763835804,
+        "NoDocbcCost": 0.36222261261760785,
+        "PhysActivity": 0.36143284555318006,
+        "PhysHlth": 0.36608364707800733,
+        "Sex": 0.36161273661727944,
+        "Smoker": 0.36027235922066875,
+        "Stroke": 0.363079048615693
+      },
+      "selected": "PhysHlth"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.36075128645863047,
+        "AnyHealthcare": 0.3662530372743405,
+        "CholCheck": 0.3683724097374939,
+        "Education": 0.36672337214172934,
+        "HeartDiseaseorAttack": 0.367867369989793,
+        "MentHlth": 0.36659281713928943,
+        "NoDocbcCost": 0.3662481584716748,
+        "PhysActivity": 0.36584245702228896,
+        "Sex": 0.36393790570675416,
+        "Smoker": 0.36515587162938035,
+        "Stroke": 0.36569991248504613
+      },
+      "selected": "CholCheck"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.36273868204510845,
+        "AnyHealthcare": 0.3684208751400737,
+        "Education": 0.36909152912964016,
+        "HeartDiseaseorAttack": 0.3700734639782266,
+        "MentHlth": 0.36876750370676953,
+        "NoDocbcCost": 0.3684533040514955,
+        "PhysActivity": 0.36816763097702127,
+        "Sex": 0.36653426102182474,
+        "Smoker": 0.3673344385883784,
+        "Stroke": 0.3683545941688404
+      },
+      "selected": "HeartDiseaseorAttack"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.36436010395959517,
+        "AnyHealthcare": 0.3702352565753708,
+        "Education": 0.3712020942231827,
+        "MentHlth": 0.37130085025964554,
+        "NoDocbcCost": 0.3701857065301639,
+        "PhysActivity": 0.3700332366846915,
+        "Sex": 0.36941085347289127,
+        "Smoker": 0.3689395079138455,
+        "Stroke": 0.3699228723013497
+      },
+      "selected": "MentHlth"
+    },
+    {
+      "mean_cv_ap_by_candidate": {
+        "Age": 0.36539934950287867,
+        "AnyHealthcare": 0.37148294226054474,
+        "Education": 0.37229423697964475,
+        "NoDocbcCost": 0.3717773042466724,
+        "PhysActivity": 0.37151366759985893,
+        "Sex": 0.3710365363165938,
+        "Smoker": 0.37034859640495515,
+        "Stroke": 0.371816402252161
+      },
+      "selected": "Education"
+    }
+  ]
+}

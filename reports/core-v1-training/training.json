@@ -1,0 +1,207 @@
+{
+  "calibration": {
+    "cv_folds": 5,
+    "fit_partition": "train_only",
+    "grouping_strategy": "stratified_cv",
+    "method": "sigmoid"
+  },
+  "checkpoints": {
+    "logistic_regression/f10": {
+      "bytes": 3653,
+      "path": "models/core-v1-training/logistic_regression_f10.json",
+      "sha256": "2101130ac55e775eb2f32eb9129a14ec55f76e2f41fbf102ef84686a42e991a0"
+    },
+    "logistic_regression/f5": {
+      "bytes": 3655,
+      "path": "models/core-v1-training/logistic_regression_f5.json",
+      "sha256": "b572b66ec9f6ce5a14c06578b0c6b32bc22496d7eccdb3227a092b24802d3e33"
+    },
+    "logistic_regression/full": {
+      "bytes": 3651,
+      "path": "models/core-v1-training/logistic_regression_full.json",
+      "sha256": "1ab9a62ea9c35a5d371621d32a76faa861267cff147f4a079fe38aa7c432d7b2"
+    },
+    "random_forest/f10": {
+      "bytes": 2741,
+      "path": "models/core-v1-training/random_forest_f10.json",
+      "sha256": "bc9d6d11f2da6ebb71edf05f64ec0e9c703e947518a58579f5cdf06ac5215fbb"
+    },
+    "random_forest/f5": {
+      "bytes": 2746,
+      "path": "models/core-v1-training/random_forest_f5.json",
+      "sha256": "5b330baad521070daddc6aa8ed73215019aaaf389b61c78b9f2ad89d171620b5"
+    },
+    "random_forest/full": {
+      "bytes": 2744,
+      "path": "models/core-v1-training/random_forest_full.json",
+      "sha256": "0ceda19c50eaa3724f1b7a4ec77fc21959621a41c976f313c2a27fa9705fe79e"
+    }
+  },
+  "fit_partition": "train_only",
+  "inputs": {
+    "code_sha256": "1bcf843d4b1957b68dabf353844e1b0ea28a86015ad069c4d2226ea80af9eb87",
+    "configuration_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+    "configuration_source_sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1",
+    "selection": {
+      "bytes": 7822,
+      "path": "models/core-v1-training/feature_selection.json",
+      "sha256": "af112ab5d3fe77fb272c20869f017df456ccc8448d7c678d5d353a5fb21deec4"
+    },
+    "versions": {
+      "diabetes_ai": "0.1.0",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "joblib": "1.5.3",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "pytest": "9.1.1",
+        "scikit-learn": "1.7.2"
+      },
+      "python": "3.14.7"
+    }
+  },
+  "models": {
+    "logistic_regression/f10": {
+      "artifact": {
+        "bytes": 1352597,
+        "path": "models/core-v1-training/logistic_regression_f10.joblib",
+        "sha256": "75d08eab6da59ea991c6fc1a33dbbfcd4b48393db1a69a1cfb991d831fa9c37d"
+      },
+      "family": "logistic_regression",
+      "feature_set": "f10",
+      "hyperparameters": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "training_cv_average_precision": 0.37123053028795083
+    },
+    "logistic_regression/f5": {
+      "artifact": {
+        "bytes": 1352347,
+        "path": "models/core-v1-training/logistic_regression_f5.joblib",
+        "sha256": "6970122bdaece1cfcbaa9d2bcdb99f00d19ec297af09b06f9769e1e04e819484"
+      },
+      "family": "logistic_regression",
+      "feature_set": "f5",
+      "hyperparameters": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "training_cv_average_precision": 0.36073908648993014
+    },
+    "logistic_regression/full": {
+      "artifact": {
+        "bytes": 1353105,
+        "path": "models/core-v1-training/logistic_regression_full.joblib",
+        "sha256": "0019738a7617b922c8b7da6d7562e1f0bab043b5b09aaa043d8e6fac3f49d4db"
+      },
+      "family": "logistic_regression",
+      "feature_set": "full",
+      "hyperparameters": {
+        "C": 0.01,
+        "class_weight": null
+      },
+      "training_cv_average_precision": 0.40689466643999117
+    },
+    "random_forest/f10": {
+      "artifact": {
+        "bytes": 2243893,
+        "path": "models/core-v1-training/random_forest_f10.joblib",
+        "sha256": "189fe1af4b4f35343c74fd10d869eec42c0fbc36f6acccaaba676a2cb81f4c51"
+      },
+      "family": "random_forest",
+      "feature_set": "f10",
+      "hyperparameters": {
+        "class_weight": null,
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "n_estimators": 64
+      },
+      "training_cv_average_precision": 0.3739799153745073
+    },
+    "random_forest/f5": {
+      "artifact": {
+        "bytes": 2337370,
+        "path": "models/core-v1-training/random_forest_f5.joblib",
+        "sha256": "ef9cea35c4247b5e2ddcc9128b49bcadf30128390e5255865f10c221ef84bc71"
+      },
+      "family": "random_forest",
+      "feature_set": "f5",
+      "hyperparameters": {
+        "class_weight": "balanced",
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "n_estimators": 64
+      },
+      "training_cv_average_precision": 0.36156301421985093
+    },
+    "random_forest/full": {
+      "artifact": {
+        "bytes": 13140413,
+        "path": "models/core-v1-training/random_forest_full.joblib",
+        "sha256": "fd4e823b75423da8dfe1275807177c2ae04c289eea4c9353573d8b902d82d379"
+      },
+      "family": "random_forest",
+      "feature_set": "full",
+      "hyperparameters": {
+        "class_weight": null,
+        "max_depth": 16,
+        "min_samples_leaf": 5,
+        "n_estimators": 64
+      },
+      "training_cv_average_precision": 0.42585131021860595
+    }
+  },
+  "sets": {
+    "f10": [
+      "GenHlth",
+      "HighBP",
+      "HighChol",
+      "Income",
+      "DiffWalk",
+      "PhysHlth",
+      "CholCheck",
+      "HeartDiseaseorAttack",
+      "MentHlth",
+      "Education"
+    ],
+    "f5": [
+      "GenHlth",
+      "HighBP",
+      "HighChol",
+      "Income",
+      "DiffWalk"
+    ],
+    "follow_up": [
+      "PhysHlth",
+      "CholCheck",
+      "HeartDiseaseorAttack",
+      "MentHlth",
+      "Education"
+    ],
+    "full": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ]
+  },
+  "training_rows": 177576
+}

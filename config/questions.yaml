@@ -1,0 +1,824 @@
+# JSON-compatible YAML. Canonical shared schema; unresolved human encodings stay null.
+{
+  "schema_version": "1.0.0",
+  "dataset_id": 891,
+  "metadata_sha256": "15cdeccc6e8c979b9e06ff320aa0850c25aba1bc55fe167bb0fd80fdeb55bf1f",
+  "definition_scope": "UCI derived dataset codes with CDC codebook context; upstream survey year is not conclusively established because UCI links 2014 while external source describes 2015.",
+  "target": {
+    "feature_name": "Diabetes_binary",
+    "allowed_codes": [
+      0,
+      1
+    ],
+    "source_definition": "Reported survey-status target; UCI groups prediabetes and diabetes as positive.",
+    "citation": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+    "binary_mapping": {
+      "0": 0,
+      "1": 1
+    },
+    "class_meaning": {
+      "0": "no reported diabetes",
+      "1": "reported prediabetes or diabetes"
+    }
+  },
+  "id_columns": [
+    "ID"
+  ],
+  "forbidden_feature_columns": [
+    "ID",
+    "row_id",
+    "Diabetes_binary"
+  ],
+  "features": [
+    {
+      "feature_name": "HighBP",
+      "source_definition": "History of being told blood pressure was high; calculated high-BP flag excludes pregnancy-only and borderline reports.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: HighBP"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "_RFHYPE5; BPHIGH4"
+        }
+      ],
+      "display_wording": "Has a doctor, nurse, or other health professional ever told you that you had high blood pressure? Answer no for pregnancy-only or borderline/prehypertension reports.",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "HighChol",
+      "source_definition": "History of being told cholesterol was high after a cholesterol check.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: HighChol"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "_RFCHOL; TOLDHI2"
+        }
+      ],
+      "display_wording": "After a cholesterol check, has a doctor, nurse, or other health professional ever told you your cholesterol was high? If never checked or unsure, choose unknown.",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "CholCheck",
+      "source_definition": "Whether cholesterol was checked during the preceding five years.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: CholCheck"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "_CHOLCHK"
+        }
+      ],
+      "display_wording": "Was your cholesterol checked in the past five years? Answer no if it was never checked.",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "BMI",
+      "source_definition": "Integer-valued body mass index in the UCI file. Exact conversion from height/weight to this derived integer code is not documented by UCI.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: BMI"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/2015_calculated_variables_version4.pdf",
+          "locator": "Section 7: _BMI5"
+        }
+      ],
+      "display_wording": null,
+      "type": "integer",
+      "allowed_codes": {
+        "minimum": 1,
+        "maximum": null
+      },
+      "human_answer_mapping": null,
+      "units": "kg/m^2",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": null,
+        "proposed_height_weight_prompts": 2
+      },
+      "verification": {
+        "status": "unresolved",
+        "unresolved": [
+          "UCI says Integer but does not specify integer rounding or the upstream derivation. CDC _BMI5 has two implied decimals; do not guess height/weight conversion.",
+          "Observed extremes are retained; positive integer domain is a structural check, not a clinical plausibility filter."
+        ]
+      }
+    },
+    {
+      "feature_name": "Smoker",
+      "source_definition": "Lifetime history of at least 100 cigarettes, independent of current smoking.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: Smoker"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "SMOKE100"
+        }
+      ],
+      "display_wording": "Have you smoked at least 100 cigarettes over your entire lifetime?",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "Stroke",
+      "source_definition": "History of ever being told that a stroke occurred.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: Stroke"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "CVDSTRK3"
+        }
+      ],
+      "display_wording": "Has a doctor, nurse, or other health professional ever told you that you had a stroke?",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "HeartDiseaseorAttack",
+      "source_definition": "Known history of coronary heart disease or myocardial infarction.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: HeartDiseaseorAttack"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "_MICHD; CVDINFR4; CVDCRHD4"
+        }
+      ],
+      "display_wording": "Has a doctor, nurse, or other health professional ever told you that you had coronary heart disease, angina, or a heart attack?",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "PhysActivity",
+      "source_definition": "Leisure activity within the preceding 30 days, excluding regular work.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: PhysActivity"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "EXERANY2; _TOTINDA"
+        }
+      ],
+      "display_wording": "During the past 30 days, did you take part in physical activities or exercise outside your regular job?",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "Fruits",
+      "source_definition": "UCI defines a daily fruit-frequency flag of at least once per day.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: Fruits"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "_FRTLT1; FRUIT1; FRUTDA1_; FTJUDA1_"
+        }
+      ],
+      "display_wording": null,
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": null,
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": null
+      },
+      "verification": {
+        "status": "unresolved",
+        "unresolved": [
+          "UCI does not specify the reference window or whether fruit juice is included. CDC _FRTLT1 aggregates fruit and juice, but UCI does not explicitly link this column to that calculation; verify upstream transformation before asking one question."
+        ]
+      }
+    },
+    {
+      "feature_name": "Veggies",
+      "source_definition": "UCI defines a daily vegetable-frequency flag of at least once per day.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: Veggies"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "_VEGLT1; _VEGESUM"
+        }
+      ],
+      "display_wording": null,
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": null,
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": null
+      },
+      "verification": {
+        "status": "unresolved",
+        "unresolved": [
+          "UCI does not identify included vegetable categories, potato exclusions, reference window, or aggregation method. Verify upstream transformation before asking one question."
+        ]
+      }
+    },
+    {
+      "feature_name": "HvyAlcoholConsump",
+      "source_definition": "Heavy-drinking flag: more than 14 weekly drinks for men or more than seven for women.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: HvyAlcoholConsump"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "_RFDRHV5; _DRNKWEK; ALCDAY5; AVEDRNK2"
+        }
+      ],
+      "display_wording": null,
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": null,
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": null
+      },
+      "verification": {
+        "status": "unresolved",
+        "unresolved": [
+          "UCI gives weekly thresholds but does not specify the reference window or upstream calculated-variable mapping. CDC derives weekly drinking from preceding 30-day answers; exact equivalence must be verified."
+        ]
+      }
+    },
+    {
+      "feature_name": "AnyHealthcare",
+      "source_definition": "Current health-care coverage including insurance and prepaid/government plans.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: AnyHealthcare"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "HLTHPLN1"
+        }
+      ],
+      "display_wording": "Do you currently have any health-care coverage, including health insurance, a prepaid plan, or a government plan?",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "NoDocbcCost",
+      "source_definition": "An occasion within the previous 12 months when cost prevented a needed doctor visit.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: NoDocbcCost"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "MEDCOST"
+        }
+      ],
+      "display_wording": "In the past 12 months, was there a time you needed to see a doctor but could not because of cost?",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "GenHlth",
+      "source_definition": "General self-rated health on five ordered categories.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: GenHlth"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "GENHLTH"
+        }
+      ],
+      "display_wording": "How would you rate your health in general?",
+      "type": "ordinal",
+      "allowed_codes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "human_answer_mapping": {
+        "excellent": 1,
+        "very good": 2,
+        "good": 3,
+        "fair": 4,
+        "poor": 5
+      },
+      "units": "category code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "MentHlth",
+      "source_definition": "Count of days mental health was not good within the preceding 30 days; includes stress, depression, and emotional problems. Zero means no such days.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: MentHlth (text omits the observed zero category)"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "Section 2.2: MENTHLTH; 88 denotes no days in the original BRFSS coding"
+        }
+      ],
+      "display_wording": "During the past 30 days, on how many days was your mental health not good, including stress, depression, or emotional problems?",
+      "type": "integer",
+      "allowed_codes": {
+        "minimum": 0,
+        "maximum": 30
+      },
+      "human_answer_mapping": {
+        "mode": "integer_identity"
+      },
+      "units": "days in preceding 30 days",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "PhysHlth",
+      "source_definition": "Count of days physical health was not good within the preceding 30 days; includes illness and injury. Zero means no such days.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: PhysHlth (text omits the observed zero category)"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "Section 2.1: PHYSHLTH; 88 denotes no days in the original BRFSS coding"
+        }
+      ],
+      "display_wording": "During the past 30 days, on how many days was your physical health not good, including physical illness or injury?",
+      "type": "integer",
+      "allowed_codes": {
+        "minimum": 0,
+        "maximum": 30
+      },
+      "human_answer_mapping": {
+        "mode": "integer_identity"
+      },
+      "units": "days in preceding 30 days",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "DiffWalk",
+      "source_definition": "Serious difficulty walking or climbing stairs.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: DiffWalk"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "DIFFWALK"
+        }
+      ],
+      "display_wording": "Do you have serious difficulty walking or climbing stairs?",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "no": 0,
+        "yes": 1
+      },
+      "units": "binary code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "Sex",
+      "source_definition": "Binary sex code recorded by the survey: female=0 and male=1.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: Sex"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "SEX"
+        }
+      ],
+      "display_wording": "Which sex category was recorded for you in the survey: female or male?",
+      "type": "binary",
+      "allowed_codes": [
+        0,
+        1
+      ],
+      "human_answer_mapping": {
+        "female": 0,
+        "male": 1
+      },
+      "units": "survey sex category",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "Age",
+      "source_definition": "Thirteen age bands; 18-24 first, five-year bands through 75-79, then 80 or older. Original BRFSS missing category 14 is not a valid UCI answer.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: Age"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "_AGEG5YR"
+        }
+      ],
+      "display_wording": "Which age band includes your current age?",
+      "type": "ordinal",
+      "allowed_codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "human_answer_mapping": {
+        "18-24": 1,
+        "25-29": 2,
+        "30-34": 3,
+        "35-39": 4,
+        "40-44": 5,
+        "45-49": 6,
+        "50-54": 7,
+        "55-59": 8,
+        "60-64": 9,
+        "65-69": 10,
+        "70-74": 11,
+        "75-79": 12,
+        "80 or older": 13
+      },
+      "units": "age-band code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "Education",
+      "source_definition": "Highest completed school grade/year, coded on six levels.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: Education"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "EDUCA"
+        }
+      ],
+      "display_wording": "What is the highest grade or year of school you completed?",
+      "type": "ordinal",
+      "allowed_codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "human_answer_mapping": {
+        "no schooling or kindergarten only": 1,
+        "grades 1-8": 2,
+        "grades 9-11": 3,
+        "high school graduate or GED": 4,
+        "college 1-3 years or technical school": 5,
+        "college 4 or more years": 6
+      },
+      "units": "education-level code",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    },
+    {
+      "feature_name": "Income",
+      "source_definition": "Annual household income from all sources on eight US-dollar bands.",
+      "citations": [
+        {
+          "url": "https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators",
+          "locator": "Variables table: Income"
+        },
+        {
+          "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+          "locator": "INCOME2"
+        }
+      ],
+      "display_wording": "Which band describes your annual household income from all sources, in US dollars?",
+      "type": "ordinal",
+      "allowed_codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "human_answer_mapping": {
+        "under $10,000": 1,
+        "$10,000 to under $15,000": 2,
+        "$15,000 to under $20,000": 3,
+        "$20,000 to under $25,000": 4,
+        "$25,000 to under $35,000": 5,
+        "$35,000 to under $50,000": 6,
+        "$50,000 to under $75,000": 7,
+        "$75,000 or more": 8
+      },
+      "units": "annual household USD band",
+      "missing_answer_policy": "incomplete",
+      "prompt_cost": {
+        "feature_questions": 1,
+        "actual_prompts": 1
+      },
+      "verification": {
+        "status": "verified",
+        "unresolved": []
+      }
+    }
+  ],
+  "question_sets": {
+    "full": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "f5": null,
+    "f10": null,
+    "follow_up": null
+  },
+  "counting": {
+    "feature_questions": "unique requested model features",
+    "actual_prompts": "individual inputs requested; count even unanswered prompts"
+  }
+}

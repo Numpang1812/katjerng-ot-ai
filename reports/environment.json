@@ -1,0 +1,31 @@
+{
+  "environment_strategy": "project venv with system-site-packages; inherited scientific packages",
+  "fresh_environment_reproduction_verified": false,
+  "machine": "AMD64",
+  "package_version": "0.1.0",
+  "packages": {
+    "colorama": "0.4.6",
+    "iniconfig": "2.3.0",
+    "joblib": "1.5.3",
+    "numpy": "2.5.3",
+    "packaging": "26.3",
+    "pandas": "3.0.5",
+    "pluggy": "1.6.0",
+    "pygments": "2.20.0",
+    "pytest": "9.1.1",
+    "python-dateutil": "2.9.0.post0",
+    "pyyaml": "6.0.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "setuptools": "83.0.0",
+    "six": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "tzdata": "2026.3",
+    "wheel": "0.47.0"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.7",
+  "python_implementation": "CPython",
+  "record_version": "1.0.0",
+  "requirements_lock_sha256": "5e3e2822d91ca3d067212861aa3d1057ae374768fbb02e87de78247d2372e78a"
+}
