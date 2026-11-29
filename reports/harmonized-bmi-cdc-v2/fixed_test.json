@@ -1,0 +1,223 @@
+{
+  "class_counts": {
+    "0": 32047,
+    "1": 6005
+  },
+  "experiment": "harmonized-bmi-cdc-v2",
+  "freeze": {
+    "bytes": 3867,
+    "path": "models/harmonized-bmi-cdc-v2/fixed_test_freeze.json",
+    "sha256": "6fb76a9a401767cecd621e362b160d87c8ee45b32af1798e3eab929ac3bd7bd8"
+  },
+  "goals": {
+    "minimum_precision": 0.5,
+    "minimum_recall": 0.7
+  },
+  "partition": "held-out UCI test",
+  "prevalence": 0.15781036476400714,
+  "results": {
+    "uci_only_bmi": {
+      "goal_checks": {
+        "minimum_precision": false,
+        "minimum_recall": false
+      },
+      "metrics": {
+        "accuracy": 0.7644013455271733,
+        "actual_prompts": null,
+        "average_precision": 0.4495841645662029,
+        "brier_score": 0.10698910163823958,
+        "confusion": {
+          "fn": 1803,
+          "fp": 7162,
+          "tn": 24885,
+          "tp": 4202
+        },
+        "f1": 0.4838505383153895,
+        "false_positive_rate": 0.22348425749680156,
+        "feature_questions": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "precision": 0.3697641675466385,
+        "recall": 0.6997502081598668,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.03571428571428571,
+            "lower": 0.0,
+            "mean_predicted_score": 0.03688191377294853,
+            "rows": 19488,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.15375,
+            "lower": 0.1,
+            "mean_predicted_score": 0.14565086156817136,
+            "rows": 7200,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.2607798165137615,
+            "lower": 0.2,
+            "mean_predicted_score": 0.24616379370558183,
+            "rows": 4360,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.34510062685582316,
+            "lower": 0.3,
+            "mean_predicted_score": 0.3467126252330132,
+            "rows": 3031,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.43399014778325123,
+            "lower": 0.4,
+            "mean_predicted_score": 0.4478403120396442,
+            "rows": 2030,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.5406613047363718,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5438522397193221,
+            "rows": 1119,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.6358118361153262,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6455639784656368,
+            "rows": 659,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": 0.6909090909090909,
+            "lower": 0.7,
+            "mean_predicted_score": 0.7240709022682525,
+            "rows": 165,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.8,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "validation_threshold": 0.2
+    },
+    "uci_plus_cdc2019_bmi": {
+      "goal_checks": {
+        "minimum_precision": false,
+        "minimum_recall": false
+      },
+      "metrics": {
+        "accuracy": 0.764453905182382,
+        "actual_prompts": null,
+        "average_precision": 0.44996873042144236,
+        "brier_score": 0.10701477965943844,
+        "confusion": {
+          "fn": 1818,
+          "fp": 7145,
+          "tn": 24902,
+          "tp": 4187
+        },
+        "f1": 0.4830132087443041,
+        "false_positive_rate": 0.2229537866258932,
+        "feature_questions": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "precision": 0.3694846452523826,
+        "recall": 0.6972522897585346,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.03401793769569601,
+            "lower": 0.0,
+            "mean_predicted_score": 0.03782021371061893,
+            "rows": 18843,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.14451895442726154,
+            "lower": 0.1,
+            "mean_predicted_score": 0.14596024018013998,
+            "rows": 7307,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.25533276450511944,
+            "lower": 0.2,
+            "mean_predicted_score": 0.24679746222467208,
+            "rows": 4688,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.3349933598937583,
+            "lower": 0.3,
+            "mean_predicted_score": 0.3472788252614687,
+            "rows": 3012,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.4245679588977114,
+            "lower": 0.4,
+            "mean_predicted_score": 0.4463240311752155,
+            "rows": 2141,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.5299212598425197,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5427319804427345,
+            "rows": 1270,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.6533333333333333,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6436656551724972,
+            "rows": 675,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": 0.6869565217391305,
+            "lower": 0.7,
+            "mean_predicted_score": 0.7247580692940205,
+            "rows": 115,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": 0.0,
+            "lower": 0.8,
+            "mean_predicted_score": 0.8054227674996984,
+            "rows": 1,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "validation_threshold": 0.21
+    }
+  },
+  "rows": 38052
+}
