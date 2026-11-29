@@ -1,0 +1,171 @@
+{
+  "complete_class_counts": {
+    "0": 275419,
+    "1": 58063
+  },
+  "complete_rows": 333482,
+  "excluded_rows": 84786,
+  "inputs": {
+    "baseline_model": {
+      "bytes": 1419560,
+      "path": "models/boosted-low-intrusion-v1/boosted_new_f10.joblib",
+      "sha256": "f5f24173af247627f5a6938a0fc94b949894deadd9eda282d9a75e3e9094f628"
+    },
+    "baseline_report": {
+      "bytes": 315145,
+      "path": "reports/boosted-low-intrusion-v1/validation.json",
+      "sha256": "9f9241b8d1abc772f0ec3f5919ab6e4fc647c97d76c8f7e556caaf0cf901fbb9"
+    },
+    "cdc_archive": {
+      "bytes": 97972814,
+      "path": "data/raw/brfss2019/LLCP2019XPT.zip",
+      "sha256": "67f64f88ba45faf7c6e73341e75ee392e525c672fcadd5a6618bf5c4fffba304"
+    },
+    "cdc_codebook": "https://www.cdc.gov/brfss/annual_data/2019/pdf/codebook19_llcp-v2-508.HTML",
+    "cdc_source": "https://www.cdc.gov/brfss/annual_data/2019/files/LLCP2019XPT.zip",
+    "code_sha256": "a9864da2c7cf6ada3a447410b0eb9ac47153b79c82e02487a0f2d386e917db3e",
+    "configuration": {
+      "bytes": 2992,
+      "path": "config/experiment_train.yaml",
+      "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+    },
+    "mapping": {
+      "Age": [
+        "_AGEG5YR",
+        {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7,
+          "8": 8,
+          "9": 9,
+          "10": 10,
+          "11": 11,
+          "12": 12,
+          "13": 13
+        }
+      ],
+      "CholCheck": [
+        "_CHOLCH2",
+        {
+          "1": 1,
+          "2": 0,
+          "3": 0
+        }
+      ],
+      "DiffWalk": [
+        "DIFFWALK",
+        {
+          "1": 1,
+          "2": 0
+        }
+      ],
+      "GenHlth": [
+        "GENHLTH",
+        {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5
+        }
+      ],
+      "HeartDiseaseorAttack": [
+        "_MICHD",
+        {
+          "1": 1,
+          "2": 0
+        }
+      ],
+      "HighBP": [
+        "_RFHYPE5",
+        {
+          "1": 0,
+          "2": 1
+        }
+      ],
+      "HighChol": [
+        "_RFCHOL2",
+        {
+          "1": 0,
+          "2": 1
+        }
+      ],
+      "NoDocbcCost": [
+        "MEDCOST",
+        {
+          "1": 1,
+          "2": 0
+        }
+      ],
+      "PhysActivity": [
+        "EXERANY2",
+        {
+          "1": 1,
+          "2": 0
+        }
+      ],
+      "Sex": [
+        "SEXVAR",
+        {
+          "1": 1,
+          "2": 0
+        }
+      ]
+    },
+    "questions": {
+      "bytes": 25176,
+      "path": "config/questions.yaml",
+      "sha256": "2434e630c95ab3eb943c24547ca84e651edffd48ac3d0984986eede1d0afaf33"
+    },
+    "seed": 42,
+    "target_mapping": {
+      "1": 1,
+      "3": 0,
+      "4": 1
+    },
+    "uci_split": {
+      "bytes": 3521,
+      "path": "data/processed/split_manifest.json",
+      "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+    },
+    "versions": {
+      "diabetes_ai": "0.1.0",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "joblib": "1.5.3",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "pytest": "9.1.1",
+        "scikit-learn": "1.7.2"
+      },
+      "python": "3.14.7"
+    }
+  },
+  "raw_rows": 418268,
+  "raw_target_counts": {
+    "1": 57401,
+    "2": 3782,
+    "3": 347091,
+    "4": 9149,
+    "7": 605,
+    "9": 231,
+    "blank": 9
+  },
+  "unmapped_or_missing_by_field": {
+    "Age": 6688,
+    "CholCheck": 24548,
+    "DiffWalk": 15351,
+    "GenHlth": 1047,
+    "HeartDiseaseorAttack": 4325,
+    "HighBP": 1572,
+    "HighChol": 52008,
+    "NoDocbcCost": 1208,
+    "PhysActivity": 22007,
+    "Sex": 0,
+    "target": 4627
+  }
+}

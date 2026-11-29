@@ -1,0 +1,908 @@
+{
+  "experiment_id": "boosted-bmi-v1",
+  "inputs": {
+    "baseline_model": {
+      "bytes": 1419560,
+      "path": "models/boosted-low-intrusion-v1/boosted_new_f10.joblib",
+      "sha256": "f5f24173af247627f5a6938a0fc94b949894deadd9eda282d9a75e3e9094f628"
+    },
+    "baseline_report": {
+      "bytes": 315145,
+      "path": "reports/boosted-low-intrusion-v1/validation.json",
+      "sha256": "9f9241b8d1abc772f0ec3f5919ab6e4fc647c97d76c8f7e556caaf0cf901fbb9"
+    },
+    "calibration": {
+      "cv_folds": 5,
+      "fit_partition": "train_only",
+      "method": "sigmoid"
+    },
+    "canonical_config_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+    "code_sha256": "802141214095c810565eaf44e384f365a8cff774ad1414d36a1cdb82dd72b7a4",
+    "config": {
+      "bytes": 2992,
+      "path": "config/experiment_train.yaml",
+      "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+    },
+    "parameters": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 40
+    },
+    "questions": {
+      "bytes": 25176,
+      "path": "config/questions.yaml",
+      "sha256": "2434e630c95ab3eb943c24547ca84e651edffd48ac3d0984986eede1d0afaf33"
+    },
+    "seed": 42,
+    "selection_folds": 3,
+    "selection_sample_rows": 40000,
+    "split": {
+      "bytes": 3521,
+      "path": "data/processed/split_manifest.json",
+      "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+    },
+    "versions": {
+      "diabetes_ai": "0.1.0",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "joblib": "1.5.3",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "pytest": "9.1.1",
+        "scikit-learn": "1.7.2"
+      },
+      "python": "3.14.7"
+    }
+  },
+  "partition": "UCI validation only",
+  "prevalence": 0.1393356459581625,
+  "replacement_selection": {
+    "candidates": [
+      {
+        "features": [
+          "BMI",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.38969067881896324,
+          0.39932492194945174,
+          0.3875536434836265
+        ],
+        "mean_ap": 0.3921897480840138,
+        "removed": "GenHlth"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "BMI",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.4028457248132952,
+          0.41206419023110147,
+          0.4072793124174258
+        ],
+        "mean_ap": 0.4073964091539408,
+        "removed": "Age"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "Age",
+          "BMI",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.40512883228924235,
+          0.41930087692921075,
+          0.4086402079648863
+        ],
+        "mean_ap": 0.41102330572777984,
+        "removed": "HighBP"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "BMI",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.3992855160659926,
+          0.40739689320379796,
+          0.40792325880573255
+        ],
+        "mean_ap": 0.40486855602517435,
+        "removed": "HighChol"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "BMI",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.4147105968686711,
+          0.42741402763045716,
+          0.41636476005650913
+        ],
+        "mean_ap": 0.41949646151854586,
+        "removed": "HeartDiseaseorAttack"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "BMI",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.4140007980744505,
+          0.4291779298697416,
+          0.41754804293010583
+        ],
+        "mean_ap": 0.4202422569580993,
+        "removed": "NoDocbcCost"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "BMI",
+          "CholCheck",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.4136827122337283,
+          0.425700082645051,
+          0.4181798414186445
+        ],
+        "mean_ap": 0.41918754543247455,
+        "removed": "DiffWalk"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "BMI",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.4120490073111734,
+          0.42652994083146184,
+          0.414684188378896
+        ],
+        "mean_ap": 0.4177543788405104,
+        "removed": "CholCheck"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "BMI",
+          "Sex"
+        ],
+        "fold_ap": [
+          0.4160946067425603,
+          0.428481985334147,
+          0.4177560662310941
+        ],
+        "mean_ap": 0.42077755276926715,
+        "removed": "PhysActivity"
+      },
+      {
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "BMI"
+        ],
+        "fold_ap": [
+          0.41607664483050383,
+          0.4233198471251628,
+          0.42058221375218635
+        ],
+        "mean_ap": 0.4199929019026177,
+        "removed": "Sex"
+      }
+    ],
+    "fit_partition": "train_only",
+    "rows": 40000,
+    "winner": {
+      "features": [
+        "GenHlth",
+        "Age",
+        "HighBP",
+        "HighChol",
+        "HeartDiseaseorAttack",
+        "NoDocbcCost",
+        "DiffWalk",
+        "CholCheck",
+        "BMI",
+        "Sex"
+      ],
+      "fold_ap": [
+        0.4160946067425603,
+        0.428481985334147,
+        0.4177560662310941
+      ],
+      "mean_ap": 0.42077755276926715,
+      "removed": "PhysActivity"
+    }
+  },
+  "results": {
+    "current_f10": {
+      "highest_recall_at_precision_ge_0_50": 0.13787250094304035,
+      "metrics": {
+        "accuracy": 0.7452959108588247,
+        "actual_prompts": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "average_precision": 0.3851221070245333,
+        "brier_score": 0.10066895540599247,
+        "confusion": {
+          "fn": 1525,
+          "fp": 8167,
+          "tn": 24583,
+          "tp": 3777
+        },
+        "f1": 0.4380146120839615,
+        "false_positive_rate": 0.24937404580152672,
+        "feature_questions": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "precision": 0.31622572002679167,
+        "recall": 0.7123726895511128,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.034125075165363804,
+            "lower": 0.0,
+            "mean_predicted_score": 0.03475798577861819,
+            "rows": 19956,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.1507499038584797,
+            "lower": 0.1,
+            "mean_predicted_score": 0.14652808132322706,
+            "rows": 7801,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.2483574244415243,
+            "lower": 0.2,
+            "mean_predicted_score": 0.25276720248492657,
+            "rows": 4566,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.3390010626992561,
+            "lower": 0.3,
+            "mean_predicted_score": 0.3372041472678647,
+            "rows": 2823,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.438770899231812,
+            "lower": 0.4,
+            "mean_predicted_score": 0.44522999821367726,
+            "rows": 2213,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.54337899543379,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5410124725608558,
+            "rows": 657,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.7222222222222222,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6251061815900516,
+            "rows": 36,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.7,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.8,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "model": {
+        "artifact": {
+          "bytes": 1419560,
+          "path": "models/boosted-low-intrusion-v1/boosted_new_f10.joblib",
+          "sha256": "f5f24173af247627f5a6938a0fc94b949894deadd9eda282d9a75e3e9094f628"
+        },
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "Sex"
+        ],
+        "fit_partition": "train_only",
+        "inputs": {
+          "baseline_training": {
+            "bytes": 6060,
+            "path": "models/core-v1-training/training_manifest.json",
+            "sha256": "bf0e3372e6db90a1208701654c23f0117f67fda72d42b9f43799f976b1087ca3"
+          },
+          "baseline_validation": {
+            "bytes": 123130,
+            "path": "reports/core-v1-training/validation.json",
+            "sha256": "fda306f9d0b7f9c481e2b12483ab70b3c2d5c646f356c8dae9b0abff49324972"
+          },
+          "calibration": {
+            "cv_folds": 5,
+            "fit_partition": "train_only",
+            "method": "sigmoid"
+          },
+          "code_sha256": "d007d698515d3113c2ee1098782e5539632069bdf5cbb1ef1a6bbc9fe251139d",
+          "configuration": {
+            "bytes": 2992,
+            "path": "config/experiment_train.yaml",
+            "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+          },
+          "configuration_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+          "cv_folds": 5,
+          "grid": [
+            {
+              "max_iter": 100,
+              "max_leaf_nodes": 15,
+              "min_samples_leaf": 40
+            },
+            {
+              "max_iter": 150,
+              "max_leaf_nodes": 31,
+              "min_samples_leaf": 40
+            }
+          ],
+          "method": "histogram gradient boosting",
+          "questions": {
+            "bytes": 25176,
+            "path": "config/questions.yaml",
+            "sha256": "2434e630c95ab3eb943c24547ca84e651edffd48ac3d0984986eede1d0afaf33"
+          },
+          "seed": 42,
+          "selection": {
+            "cv_folds": 3,
+            "excluded": [
+              "Income",
+              "Education",
+              "MentHlth"
+            ],
+            "parameters": {
+              "max_iter": 50,
+              "max_leaf_nodes": 15,
+              "min_samples_leaf": 40
+            },
+            "stratified_sample_size": 20000
+          },
+          "split": {
+            "bytes": 3521,
+            "path": "data/processed/split_manifest.json",
+            "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+          },
+          "versions": {
+            "diabetes_ai": "0.1.0",
+            "packages": {
+              "PyYAML": "6.0.3",
+              "joblib": "1.5.3",
+              "numpy": "2.5.3",
+              "pandas": "3.0.5",
+              "pytest": "9.1.1",
+              "scikit-learn": "1.7.2"
+            },
+            "python": "3.14.7"
+          }
+        },
+        "search": [
+          {
+            "fold_ap": [
+              0.3806312983119996,
+              0.39089808307230395,
+              0.392431414376523,
+              0.3873404109566886,
+              0.37901014621591467
+            ],
+            "mean_ap": 0.38606227058668596,
+            "parameters": {
+              "max_iter": 100,
+              "max_leaf_nodes": 15,
+              "min_samples_leaf": 40
+            }
+          },
+          {
+            "fold_ap": [
+              0.37795391941552514,
+              0.3882649200514406,
+              0.3901241419864015,
+              0.38696014459570915,
+              0.37949151928863245
+            ],
+            "mean_ap": 0.38455892906754174,
+            "parameters": {
+              "max_iter": 150,
+              "max_leaf_nodes": 31,
+              "min_samples_leaf": 40
+            }
+          }
+        ],
+        "training_rows": 177576,
+        "winner": {
+          "fold_ap": [
+            0.3806312983119996,
+            0.39089808307230395,
+            0.392431414376523,
+            0.3873404109566886,
+            0.37901014621591467
+          ],
+          "mean_ap": 0.38606227058668596,
+          "parameters": {
+            "max_iter": 100,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 40
+          }
+        }
+      },
+      "threshold": {
+        "precision": 0.31622572002679167,
+        "recall": 0.7123726895511128,
+        "recall_floor_met": true,
+        "threshold": 0.17
+      }
+    },
+    "f10_with_bmi": {
+      "highest_recall_at_precision_ge_0_50": 0.27310448887212374,
+      "metrics": {
+        "accuracy": 0.7635603910438348,
+        "actual_prompts": null,
+        "average_precision": 0.4217737433812555,
+        "brier_score": 0.09769410789921446,
+        "confusion": {
+          "fn": 1533,
+          "fp": 7464,
+          "tn": 25286,
+          "tp": 3769
+        },
+        "f1": 0.45588146356214093,
+        "false_positive_rate": 0.2279083969465649,
+        "feature_questions": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "precision": 0.33552924419122226,
+        "recall": 0.7108638249717087,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.03446139180171592,
+            "lower": 0.0,
+            "mean_predicted_score": 0.03445269901438294,
+            "rows": 20980,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.1466743284010918,
+            "lower": 0.1,
+            "mean_predicted_score": 0.14548649855037554,
+            "rows": 6961,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.24014510278113663,
+            "lower": 0.2,
+            "mean_predicted_score": 0.24573446252832673,
+            "rows": 4135,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.3543586109142452,
+            "lower": 0.3,
+            "mean_predicted_score": 0.34629370443655616,
+            "rows": 2822,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.45017182130584193,
+            "lower": 0.4,
+            "mean_predicted_score": 0.4448499559771813,
+            "rows": 1746,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.5005476451259584,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5468894194462889,
+            "rows": 913,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.6367924528301887,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6436801127750228,
+            "rows": 424,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": 0.7323943661971831,
+            "lower": 0.7,
+            "mean_predicted_score": 0.7218150466031412,
+            "rows": 71,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.8,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "model": {
+        "artifact": {
+          "bytes": 1421860,
+          "path": "models/boosted-bmi-v1/f10_with_bmi.joblib",
+          "sha256": "600748c7c8b7aa3d5be0f0bf963f5334a7f1f971ec243f104e373a99e597b45f"
+        },
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "BMI",
+          "Sex"
+        ],
+        "fit_partition": "train_only",
+        "inputs": {
+          "baseline_model": {
+            "bytes": 1419560,
+            "path": "models/boosted-low-intrusion-v1/boosted_new_f10.joblib",
+            "sha256": "f5f24173af247627f5a6938a0fc94b949894deadd9eda282d9a75e3e9094f628"
+          },
+          "baseline_report": {
+            "bytes": 315145,
+            "path": "reports/boosted-low-intrusion-v1/validation.json",
+            "sha256": "9f9241b8d1abc772f0ec3f5919ab6e4fc647c97d76c8f7e556caaf0cf901fbb9"
+          },
+          "calibration": {
+            "cv_folds": 5,
+            "fit_partition": "train_only",
+            "method": "sigmoid"
+          },
+          "canonical_config_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+          "code_sha256": "802141214095c810565eaf44e384f365a8cff774ad1414d36a1cdb82dd72b7a4",
+          "config": {
+            "bytes": 2992,
+            "path": "config/experiment_train.yaml",
+            "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+          },
+          "parameters": {
+            "max_iter": 100,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 40
+          },
+          "questions": {
+            "bytes": 25176,
+            "path": "config/questions.yaml",
+            "sha256": "2434e630c95ab3eb943c24547ca84e651edffd48ac3d0984986eede1d0afaf33"
+          },
+          "seed": 42,
+          "selection_folds": 3,
+          "selection_sample_rows": 40000,
+          "split": {
+            "bytes": 3521,
+            "path": "data/processed/split_manifest.json",
+            "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+          },
+          "versions": {
+            "diabetes_ai": "0.1.0",
+            "packages": {
+              "PyYAML": "6.0.3",
+              "joblib": "1.5.3",
+              "numpy": "2.5.3",
+              "pandas": "3.0.5",
+              "pytest": "9.1.1",
+              "scikit-learn": "1.7.2"
+            },
+            "python": "3.14.7"
+          }
+        },
+        "training_rows": 177576
+      },
+      "threshold": {
+        "precision": 0.33552924419122226,
+        "recall": 0.7108638249717087,
+        "recall_floor_met": true,
+        "threshold": 0.18
+      }
+    },
+    "f11_plus_bmi": {
+      "highest_recall_at_precision_ge_0_50": 0.28178046020369674,
+      "metrics": {
+        "accuracy": 0.7642699463891517,
+        "actual_prompts": null,
+        "average_precision": 0.4210685264142837,
+        "brier_score": 0.09769827326955753,
+        "confusion": {
+          "fn": 1531,
+          "fp": 7439,
+          "tn": 25311,
+          "tp": 3771
+        },
+        "f1": 0.45675872093023256,
+        "false_positive_rate": 0.22714503816793893,
+        "feature_questions": {
+          "histogram": {
+            "11": 38052
+          },
+          "mean": 11.0
+        },
+        "precision": 0.3363960749330954,
+        "recall": 0.7112410411165598,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.03410393580435613,
+            "lower": 0.0,
+            "mean_predicted_score": 0.03411954342202468,
+            "rows": 20936,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.14778395325637736,
+            "lower": 0.1,
+            "mean_predicted_score": 0.1451873974045183,
+            "rows": 7017,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.24319768841801107,
+            "lower": 0.2,
+            "mean_predicted_score": 0.24633754694220492,
+            "rows": 4153,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.3480338110988607,
+            "lower": 0.3,
+            "mean_predicted_score": 0.34586721387766106,
+            "rows": 2721,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.44370860927152317,
+            "lower": 0.4,
+            "mean_predicted_score": 0.4437607705841725,
+            "rows": 1812,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.5124324324324324,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5470945832523727,
+            "rows": 925,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.6312056737588653,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6444140835018968,
+            "rows": 423,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": 0.7538461538461538,
+            "lower": 0.7,
+            "mean_predicted_score": 0.7223558869679874,
+            "rows": 65,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.8,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "model": {
+        "artifact": {
+          "bytes": 1422437,
+          "path": "models/boosted-bmi-v1/f11_plus_bmi.joblib",
+          "sha256": "a5e4b1b14f88f4d251b92925c4519243d80d880ff371140030243f0235c5d702"
+        },
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "PhysActivity",
+          "Sex",
+          "BMI"
+        ],
+        "fit_partition": "train_only",
+        "inputs": {
+          "baseline_model": {
+            "bytes": 1419560,
+            "path": "models/boosted-low-intrusion-v1/boosted_new_f10.joblib",
+            "sha256": "f5f24173af247627f5a6938a0fc94b949894deadd9eda282d9a75e3e9094f628"
+          },
+          "baseline_report": {
+            "bytes": 315145,
+            "path": "reports/boosted-low-intrusion-v1/validation.json",
+            "sha256": "9f9241b8d1abc772f0ec3f5919ab6e4fc647c97d76c8f7e556caaf0cf901fbb9"
+          },
+          "calibration": {
+            "cv_folds": 5,
+            "fit_partition": "train_only",
+            "method": "sigmoid"
+          },
+          "canonical_config_sha256": "a5209867b4b5b03bb3ab0ecd7d204e88eee02f41677a2aa9b7abf6efbc9d1f94",
+          "code_sha256": "802141214095c810565eaf44e384f365a8cff774ad1414d36a1cdb82dd72b7a4",
+          "config": {
+            "bytes": 2992,
+            "path": "config/experiment_train.yaml",
+            "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+          },
+          "parameters": {
+            "max_iter": 100,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 40
+          },
+          "questions": {
+            "bytes": 25176,
+            "path": "config/questions.yaml",
+            "sha256": "2434e630c95ab3eb943c24547ca84e651edffd48ac3d0984986eede1d0afaf33"
+          },
+          "seed": 42,
+          "selection_folds": 3,
+          "selection_sample_rows": 40000,
+          "split": {
+            "bytes": 3521,
+            "path": "data/processed/split_manifest.json",
+            "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+          },
+          "versions": {
+            "diabetes_ai": "0.1.0",
+            "packages": {
+              "PyYAML": "6.0.3",
+              "joblib": "1.5.3",
+              "numpy": "2.5.3",
+              "pandas": "3.0.5",
+              "pytest": "9.1.1",
+              "scikit-learn": "1.7.2"
+            },
+            "python": "3.14.7"
+          }
+        },
+        "training_rows": 177576
+      },
+      "threshold": {
+        "precision": 0.3363960749330954,
+        "recall": 0.7112410411165598,
+        "recall_floor_met": true,
+        "threshold": 0.18
+      }
+    }
+  },
+  "rows": 38052,
+  "state": "offline_not_frozen"
+}
