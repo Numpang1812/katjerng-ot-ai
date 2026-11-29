@@ -20,6 +20,7 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest==9.1.1"]
 demo = ["streamlit==1.67.0"]
+plots = ["matplotlib==3.11.1"]
 
 [project.scripts]
 diabetes-ai = "diabetes_ai.__main__:main"
