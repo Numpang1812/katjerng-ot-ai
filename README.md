@@ -1,9 +1,16 @@
 # ITM-360 Diabetes AI Detector
 
-Research software classifying **reported current survey status** using UCI
-dataset 891: 0 = no reported diabetes; 1 = reported prediabetes or diabetes.
+Research software classifying **reported survey status** using UCI dataset 891.
 This is not diagnosis, onset forecasting, or clinical advice. No new patient
 data collection, accounts, payments, or deployment is part of this build.
+
+**Label correction:** UCI describes class 1 as prediabetes or diabetes, but
+the downloaded binary file puts all 4,631 matching prediabetes records in
+class 0. The existing UCI results describe reported diabetes versus the
+remaining records, not the intended combined target. The earlier CDC
+augmentation used the combined target for CDC records, so it is not a
+clean comparison of training-set size. See the
+[verification record](reports/progress.md#bmi--cdc-compatibility-check).
 
 ## Current pipeline
 
@@ -214,9 +221,14 @@ changed code or inputs.
 
 ### Gradient boosting and fewer personal questions
 
+From the repository root, run the latest experiment with:
+
 ```powershell
-python scripts/boosted_experiment.py
+.\.venv\Scripts\python.exe main.py
 ```
+
+`main.py` calls the existing experiment script and reuses verified checkpoints
+when available. It requires the audited split and baseline run artifacts.
 
 Separate validation-only experiment. Compares boosted trees on the original
 questions and new nested questions selected by boosted trees, excluding income,
@@ -224,6 +236,67 @@ education, and mental-health history. Also trains offline references on all 21
 features, all features except BMI, and the 17 verified questionnaire features.
 The stored BMI code is not converted into a user prompt. Outputs go to
 `reports/boosted-low-intrusion-v1/`; no experiment is frozen or tested.
+
+### Optional CDC 2019 training-data comparison
+
+Download the [official CDC 2019 XPT ZIP](https://www.cdc.gov/brfss/annual_data/2019/files/LLCP2019XPT.zip)
+to `data/raw/brfss2019/LLCP2019XPT.zip`, then run:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/brfss2019_experiment.py
+```
+
+Add `--audit-only` to check mappings and counts without training. This separate
+experiment keeps the best boosted ten questionnaire features and model settings
+fixed, then compares UCI-only training with UCI training plus compatible 2019
+BRFSS rows. Both models are compared on the same UCI validation split; neither
+uses the UCI test set. Direct diabetes responses form the target only. Records
+with incomplete inputs or unaligned target codes are excluded, not guessed.
+
+### Offline BMI comparison
+
+```powershell
+.\.venv\Scripts\python.exe scripts/bmi_experiment.py
+```
+
+Compares the boosted ten-feature baseline, the same ten plus stored BMI, and
+a ten-feature variant that replaces one input with BMI. Training CV picks
+which input to replace. All three use the same UCI split, boosting settings,
+and calibration method. Results appear in `reports/boosted-bmi-v1/`.
+This experiment does not add a BMI question to the demo, freeze a policy,
+or evaluate the test set.
+
+### Matched BMI training on UCI and CDC
+
+With the pinned three-class counterpart at
+`data/raw/brfss2015-linked/diabetes_012_health_indicators_BRFSS2015.csv` and the
+CDC 2019 ZIP from above, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.harmonized_bmi_experiment
+```
+
+The command checks both source hashes, verifies exact UCI row alignment, and
+uses the same target definition in both sources: reported prediabetes or diabetes
+is positive. It preserves the original UCI split membership and original files.
+`--prepare-only` writes three hashed local CSVs under
+`data/processed/harmonized-bmi-cdc-v2/`: UCI training, CDC training, and corrected
+UCI validation. The default run also fits a UCI-only and a pooled model with
+the same BMI inputs, settings, and validation rows. No test set or live
+questionnaire is part of this experiment.
+
+The separately authorized fixed-model final evaluation uses the validation
+thresholds without retuning:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.harmonized_bmi_test freeze
+.\.venv\Scripts\python.exe -m scripts.harmonized_bmi_test evaluate
+```
+
+This freeze applies only to the two offline ten-feature BMI models. It does
+not freeze an adaptive policy or enable live predictions. The
+[held-out results](reports/harmonized-bmi-cdc-v2/fixed_test.json) are final for
+these models. Do not reuse this holdout to judge later model changes.
 
 Packaging follows the [official PyPA configuration guide](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
 Test execution follows [pytest documentation](https://docs.pytest.org/en/stable/getting-started.html).

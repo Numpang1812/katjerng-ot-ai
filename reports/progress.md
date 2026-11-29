@@ -401,3 +401,203 @@ step or research experiment has been completed.
   7.46 questions. No freeze or test access. A Python artifact check verified
   seven model hashes, seven reliability plots, and absence of freeze/test
   outputs. Results: `reports/boosted-low-intrusion-v1/validation.json`.
+
+## Root entry point
+
+- Added `main.py` and README instructions for one-command boosted validation.
+  The entry point calls the existing experiment without duplicating training
+  logic or changing any frozen or saved artifacts.
+- `.\.venv\Scripts\python.exe main.py --help` succeeded.
+  `.\.venv\Scripts\python.exe main.py` reused existing checkpoints and
+  reproduced the seven validation results without accessing test data.
+- No local blocker. Run `.\.venv\Scripts\python.exe main.py` to repeat.
+  A new checkout still needs the audited split and baseline artifacts.
+
+## CDC 2019 training-data comparison
+
+- Downloaded the official CDC 2019 BRFSS XPT ZIP via `curl.exe` to
+  `data/raw/brfss2019/LLCP2019XPT.zip`; SHA-256
+  `67f64f88ba45faf7c6e73341e75ee392e525c672fcadd5a6618bf5c4fffba304`.
+  Checked CDC's variable layout and codebook. The 2019 release is distinct
+  from the possible 2014/2015 UCI source waves; respondent identity across
+  surveys is not verified.
+- Added `scripts/brfss2019_experiment.py`, `tests/test_brfss2019_experiment.py`,
+  and README instructions. The experiment maps the ten existing boosted
+  questions, excludes pregnancy-only/unknown diabetes responses and incomplete
+  inputs, and compares a matched gradient boosting model on unchanged UCI
+  validation. Original splits and outputs are not overwritten.
+- Started `.\.venv\Scripts\python.exe scripts/brfss2019_experiment.py`. The same
+  command audits the raw file before training; `--audit-only` only writes the
+  audit. No freeze, routing changes, or UCI test evaluation are part of this run.
+- First run rejected the archive member name. `python -m zipfile -l` and a
+  `ZipFile.namelist()` check confirmed CDC ships `LLCP2019.XPT ` with a
+  trailing space. Adjusted member matching and restarted the real run.
+- Full pytest suite passed **84 tests**, including CDC target recoding and
+  incomplete-input handling. The 31 warnings were the existing joblib/NumPy
+  deprecation warnings. Software tests do not verify training gains.
+- Real run succeeded: 333,482 of 418,268 CDC rows had compatible labels and
+  complete answers, giving 511,058 combined training rows. On the same UCI
+  validation split, UCI-only versus augmented results were AP 0.3851 vs 0.3846,
+  precision 31.62% vs 31.46%, recall 71.24% vs 71.14%, F1 43.80% vs 43.63%,
+  and accuracy 74.53% vs 74.39%. Adding this wave did not improve validation
+  performance. No freeze or final test evaluation. Results:
+  `reports/uci-brfss2019-f10-v1/validation.json`. Rerun with
+  `.\.venv\Scripts\python.exe scripts/brfss2019_experiment.py`.
+
+## Offline BMI comparison
+
+- Added `scripts/bmi_experiment.py`, `tests/test_bmi_experiment.py`, and
+  README instructions. Compare the current boosted ten-feature model,
+  the same ten plus stored BMI, and a ten-feature BMI replacement.
+- Hold boosting settings, calibration, validation thresholds' selection
+  rule, and the original UCI split fixed. Compare all ten replacements on
+  a 40,000-row stratified training sample with three-fold AP; retrain the
+  chosen replacement and the eleven-input model on all 177,576 training
+  rows. Validation measures precision at the recall floor (0.70) and
+  highest recall at precision ≥ 0.50. No test access, freeze, CDC
+  augmentation, or new user-facing BMI prompt.
+- Started `.\.venv\Scripts\python.exe scripts/bmi_experiment.py`. Expected
+  results: `reports/boosted-bmi-v1/validation.json`.
+- Full pytest suite passed **87 tests**, including one-for-one BMI replacement,
+  training CV selection, and unknown BMI prompt-cost handling. The 31
+  warnings came from the existing joblib/NumPy deprecation.
+- Real run succeeded. Training CV selected `PhysActivity` for replacement.
+  Current ten / ten with BMI / eleven with BMI validation AP:
+  **0.3851 / 0.4218 / 0.4211**; precision **31.62% / 33.55% / 33.64%**;
+  recall **71.24% / 71.09% / 71.12%**. Replacing physical activity cut 703
+  false positives and caught eight fewer positives. Highest validation
+  recall at precision ≥ 50% rose from 13.79% to 27.31% for the replacement,
+  still below 70%.
+- Verified all three model hashes, three reliability plots, and absence of
+  test/freeze outputs. Rerun with
+  `.\.venv\Scripts\python.exe scripts/bmi_experiment.py`. BMI remains offline
+  until its user-input mapping is verified.
+
+## BMI + CDC compatibility check
+
+- Located Alex Teboul's public [BRFSS cleaning notebook](https://www.kaggle.com/code/alexteboul/diabetes-health-indicators-dataset-notebook).
+  It reads the 2015 source, converts stored `_BMI5` with `.div(100).round(0)`,
+  and recodes prediabetes from `1` to `0` before recoding diabetes from `2`
+  to `1` in its binary export. That code conflicts with UCI's written
+  definition and with the positive prediabetes mapping in our CDC 2019
+  experiment.
+- No BMI+CDC model trained during this check. Before pooling, verify the
+  actual exported labels against the corresponding three-class records, then
+  harmonize the target in a separately tracked experiment. Do not silently
+  relabel the immutable UCI file or reuse prior metrics as evidence for a
+  different target.
+- Confirmed the discrepancy with a pandas comparison against copies of
+  `diabetes_012_health_indicators_BRFSS2015.csv` from the `razibdash/Diabetes-Health-Indicators`
+  and `hnayani26/Diabetes-Dataset-Analysis-R` GitHub repositories. Both copies
+  had SHA-256 `a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861`;
+  all 21 features matched the UCI binary file in row order for all 253,680
+  records. Crosstab: 213,703 original code 0 and 4,631 code 1 map to UCI 0;
+  35,346 original code 2 map to UCI 1. The notebook folds pregnancy-only
+  diabetes into original code 0. The public Kaggle dataset ZIP request
+  returned HTTP 404; notebook contents were accessible via the web tool.
+- Added a README warning. Historical UCI-only metrics stay intact as
+  metrics for the exported binary label, not the stated combined target.
+  The CDC augmentation aligned positives differently and is not a clean
+  test of the effect of more training data. This provenance check compared
+  source files, not held-out model predictions. No new model training
+  or final evaluation was run.
+- Next step: create a separate target-audit run using the matched
+  three-class file, check the corrected label mapping against the intended
+  task, then train paired UCI-only vs. CDC-augmented BMI models under that
+  same mapping. No existing dataset, split, or model artifact was modified.
+
+## Harmonized BMI training on UCI and CDC 2019
+
+- Downloaded the matched three-class mirror to a temporary file. Published it
+  to `data/raw/brfss2015-linked/` only after the Python SHA-256 check passed.
+  Confirmed CDC's official `_BMI5` field definition in its 2019 codebook.
+- Added `scripts/harmonized_bmi_experiment.py`,
+  `tests/test_harmonized_bmi_experiment.py`, and README commands. Both sources
+  now map reported prediabetes or diabetes to 1; pregnancy-only diabetes is
+  0 under the original 2015 recipe. Unsupported CDC responses stay missing
+  and incomplete rows are excluded rather than filled. The ten features match
+  the prior BMI replacement, with CDC BMI converted to whole units.
+- Started `.\.venv\Scripts\python.exe -m scripts.harmonized_bmi_experiment`.
+  Creates independent, hashed train/validation files, then fits a matched
+  UCI-only control and a pooled model. Historical UCI files and labels remain
+  unchanged. Only training and validation split IDs are opened; the full-file
+  source check verifies label lineage and is not predictive evaluation.
+- Initial implementation passed 90 software tests. Normalized code-map keys
+  to strings before storing JSON so checkpoint verification is stable across
+  reloads, added a regression test, and launched the reproducible
+  `--run-id harmonized-bmi-cdc-v2` run with a separate artifact directory.
+  The existing v1 work was not overwritten. `git check-ignore` confirmed
+  raw/processed data and model binaries stay local.
+- First real run (`harmonized-bmi-cdc-v1`) cleaned 177,576 UCI training rows
+  and 324,029 compatible CDC training rows, fitting the pooled BMI model on
+  501,605 rows. On 38,052 corrected-label UCI validation rows, UCI-only vs
+  pooled metrics were AP 0.4484 vs 0.4474, precision 36.55% vs 36.76%,
+  recall 70.09% vs 70.42%, F1 48.05% vs 48.30%, and accuracy 76.04% vs
+  76.18%. The pooled model made 31 fewer false positives at the selected
+  thresholds. No test scoring or freeze. The v2 replay is pending.
+- Full pytest suite passed **91 tests** with the v2 code. The 31 warnings
+  are the existing joblib/NumPy deprecation from the Adam round-trip test.
+- The v2 run reproduced every validation metric and threshold exactly.
+  Verified both trained-model hashes and all three cleaned-file hashes.
+  Reran `.\.venv\Scripts\python.exe -m scripts.harmonized_bmi_experiment`
+  successfully using the verified cleaning manifest and model checkpoints.
+  Results: `reports/harmonized-bmi-cdc-v2/validation.json`. No freeze or
+  final test evaluation. Next comparison, if needed, should use an unseen
+  survey wave or test different inputs, rather than treating the tiny
+  validation differences as a clear benefit from adding more rows.
+
+## Authorized final test — fixed, corrected-label BMI models
+
+- Added `scripts/harmonized_bmi_test.py`, `tests/test_harmonized_bmi_test.py`,
+  and README commands. This separate evaluation is for the two fixed
+  ten-feature models only; it neither freezes nor evaluates adaptive routing.
+- `.\.venv\Scripts\python.exe -m scripts.harmonized_bmi_test evaluate`
+  returned exit 2 before freeze and did not open test data. Then `freeze`
+  verified code, locks, cleaned files, model hashes, original split and
+  target provenance, and saved the pre-existing validation thresholds
+  (0.20 UCI-only, 0.21 pooled) in `models/harmonized-bmi-cdc-v2/fixed_test_freeze.json`.
+- Ran `evaluate` after the freeze on 38,052 held-out rows with 6,005
+  corrected positives. UCI-only vs pooled: accuracy 76.44% vs 76.45%,
+  precision 36.98% vs 36.95%, recall 69.98% vs 69.73%, F1 48.39% vs 48.30%,
+  and AP 0.4496 vs 0.4500. Neither met 50% precision or the exact 70% recall
+  requirement on test. Thresholds were not changed. An always-negative
+  baseline has 84.22% accuracy and zero recall.
+- Saved `reports/harmonized-bmi-cdc-v2/fixed_test.json` and two reliability
+  SVGs under `fixed_test_plots/`. Verified both recorded thresholds match the
+  freeze. Repeating `evaluate` read the stored report without rescoring.
+- Full pytest suite passed **94 tests**, with the existing joblib/NumPy
+  deprecation warnings.
+- No blocker for this finished evaluation. Keep this holdout result fixed;
+  any further model changes need a new untouched test cohort.
+
+## Deadline follow-up — error analysis and corrected feature search
+
+- Added `scripts/corrected_followup.py`, `tests/test_corrected_followup.py`, and
+  `reports/failure_log.md` for the report discussion. The follow-up does not
+  access or modify the original test set or final results.
+- `.\.venv\Scripts\python.exe -m scripts.corrected_followup --diagnostics-only`
+  reproduced both saved validation metrics and thresholds, then wrote
+  age-band/sex counts and errors at each model's existing threshold. The pooled
+  model missed most positives aged 18–39 (23.38% recall); age 60+ had a 36.47%
+  false-positive rate. At every validation threshold with recall ≥70%, pooled
+  precision was no higher than 36.84%.
+- Started `.\.venv\Scripts\python.exe -m scripts.corrected_followup`. It chooses
+  a new set of ten features on corrected training data only, from 15 eligible
+  offline inputs (including stored BMI, excluding income, education, mental
+  health). It compares the new ten, all 15, and all 21 against the saved fixed
+  models on the same validation set. Results go to
+  `reports/corrected-feature-search-v1/validation.json`; no final test run.
+- All **97 software tests passed**. Independently checked that the subgroup
+  tables for both models sum to the 38,052 validation records and reproduce
+  every confusion count. The 31 warnings were the existing joblib/NumPy
+  deprecation, not model-training errors.
+- Real follow-up finished. Reselected 10 deteriorated in AP (0.4454 vs 0.4484
+  UCI-only BMI) and precision (35.64% vs 36.55%), while recall rose (72.10%
+  vs 70.09%). Expanded 15 and full 21 reached AP 0.4490 and 0.4511; the full
+  model reached 36.98% precision at 70.27% recall. Its best validation precision
+  at any threshold with at least 70% recall was 37.05%. None met 50% precision
+  at 70% recall. No final scoring or freeze for these models.
+- Verified five model hashes and five reliability plots. Recorded the
+  comparisons in `reports/failure_log.md`. Rerun with
+  `.\.venv\Scripts\python.exe -m scripts.corrected_followup`. For future model
+  changes, keep the existing final result and use a fresh held-out cohort.

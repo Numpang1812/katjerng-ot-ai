@@ -1,0 +1,511 @@
+{
+  "controls": {
+    "uci_only_bmi": {
+      "best_precision_at_recall_floor_on_validation_curve": 0.36678863913573795,
+      "highest_recall_at_precision_ge_0_50": 0.371799135350848,
+      "metrics": {
+        "accuracy": 0.7604330915589194,
+        "actual_prompts": null,
+        "average_precision": 0.44839421192863954,
+        "brier_score": 0.10728442232210522,
+        "confusion": {
+          "fn": 1799,
+          "fp": 7317,
+          "tn": 24721,
+          "tp": 4215
+        },
+        "f1": 0.4804513849310384,
+        "false_positive_rate": 0.22838504276172045,
+        "feature_questions": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "precision": 0.3655046826222685,
+        "recall": 0.7008646491519788,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.036823816192106215,
+            "lower": 0.0,
+            "mean_predicted_score": 0.03690011983687244,
+            "rows": 19281,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.1504351429755491,
+            "lower": 0.1,
+            "mean_predicted_score": 0.14549344695893665,
+            "rows": 7239,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.24703196347031964,
+            "lower": 0.2,
+            "mean_predicted_score": 0.24603643058250665,
+            "rows": 4380,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.34112301200908796,
+            "lower": 0.3,
+            "mean_predicted_score": 0.34608459503668854,
+            "rows": 3081,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.46241674595623217,
+            "lower": 0.4,
+            "mean_predicted_score": 0.4478648708565033,
+            "rows": 2102,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.517948717948718,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5455009239093147,
+            "rows": 1170,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.6137071651090342,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6431083014346619,
+            "rows": 642,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": 0.7006369426751592,
+            "lower": 0.7,
+            "mean_predicted_score": 0.7243686211827878,
+            "rows": 157,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.8,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "model": {
+        "artifact": {
+          "bytes": 1422217,
+          "path": "models/harmonized-bmi-cdc-v2/uci_only_bmi.joblib",
+          "sha256": "e90ab32b167a5072dcf279825d3b017e525a9d00b80b04ccaad1c67caf72185c"
+        },
+        "calibration": {
+          "cv_folds": 5,
+          "fit_partition": "train_only",
+          "method": "sigmoid"
+        },
+        "cleaning_manifest": {
+          "bytes": 5660,
+          "path": "data/processed/harmonized-bmi-cdc-v2/cleaning_manifest.json",
+          "sha256": "66e3d33009422ded0d831645e893e4d7b1074e67b42ddc4e3ddc3fe15f3ff808"
+        },
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "BMI",
+          "Sex"
+        ],
+        "parameters": {
+          "max_iter": 100,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 40
+        },
+        "training_class_counts": {
+          "0": 149618,
+          "1": 27958
+        },
+        "training_rows": 177576,
+        "training_sources": {
+          "uci_brfss_2015": 177576
+        }
+      },
+      "subgroups_at_fixed_threshold": {
+        "age": {
+          "18\u201339": {
+            "confusion": {
+              "fn": 168,
+              "fp": 115,
+              "tn": 5352,
+              "tp": 63
+            },
+            "false_negative_rate": 0.7272727272727273,
+            "false_positive_rate": 0.021035302725443572,
+            "positive_rows": 231,
+            "precision": 0.3539325842696629,
+            "prevalence": 0.04054054054054054,
+            "recall": 0.2727272727272727,
+            "rows": 5698
+          },
+          "40\u201359": {
+            "confusion": {
+              "fn": 611,
+              "fp": 1914,
+              "tn": 10254,
+              "tp": 1020
+            },
+            "false_negative_rate": 0.37461679950950333,
+            "false_positive_rate": 0.15729783037475345,
+            "positive_rows": 1631,
+            "precision": 0.3476482617586912,
+            "prevalence": 0.11819697079498515,
+            "recall": 0.6253832004904967,
+            "rows": 13799
+          },
+          "60+": {
+            "confusion": {
+              "fn": 1020,
+              "fp": 5288,
+              "tn": 9115,
+              "tp": 3132
+            },
+            "false_negative_rate": 0.24566473988439308,
+            "false_positive_rate": 0.3671457335277373,
+            "positive_rows": 4152,
+            "precision": 0.3719714964370546,
+            "prevalence": 0.22376717865804366,
+            "recall": 0.7543352601156069,
+            "rows": 18555
+          }
+        },
+        "sex": {
+          "female": {
+            "confusion": {
+              "fn": 980,
+              "fp": 3879,
+              "tn": 14451,
+              "tp": 2202
+            },
+            "false_negative_rate": 0.30798240100565677,
+            "false_positive_rate": 0.21162029459901802,
+            "positive_rows": 3182,
+            "precision": 0.36211149481993093,
+            "prevalence": 0.14791744142804017,
+            "recall": 0.6920175989943432,
+            "rows": 21512
+          },
+          "male": {
+            "confusion": {
+              "fn": 819,
+              "fp": 3438,
+              "tn": 10270,
+              "tp": 2013
+            },
+            "false_negative_rate": 0.28919491525423724,
+            "false_positive_rate": 0.2508024511234316,
+            "positive_rows": 2832,
+            "precision": 0.3692900385250413,
+            "prevalence": 0.17122128174123338,
+            "recall": 0.7108050847457628,
+            "rows": 16540
+          }
+        }
+      },
+      "threshold": {
+        "precision": 0.3655046826222685,
+        "recall": 0.7008646491519788,
+        "recall_floor_met": true,
+        "threshold": 0.2
+      }
+    },
+    "uci_plus_cdc2019_bmi": {
+      "best_precision_at_recall_floor_on_validation_curve": 0.36838421835359986,
+      "highest_recall_at_precision_ge_0_50": 0.3679747256401729,
+      "metrics": {
+        "accuracy": 0.7617733627667402,
+        "actual_prompts": null,
+        "average_precision": 0.44736243245364604,
+        "brier_score": 0.10731110121984655,
+        "confusion": {
+          "fn": 1779,
+          "fp": 7286,
+          "tn": 24752,
+          "tp": 4235
+        },
+        "f1": 0.48303393213572854,
+        "false_positive_rate": 0.2274174417878769,
+        "feature_questions": {
+          "histogram": {
+            "10": 38052
+          },
+          "mean": 10.0
+        },
+        "precision": 0.3675896189566878,
+        "recall": 0.7041902228134354,
+        "reliability_bins": [
+          {
+            "fraction_positive": 0.034796573875803,
+            "lower": 0.0,
+            "mean_predicted_score": 0.03802833795402608,
+            "rows": 18680,
+            "upper": 0.1
+          },
+          {
+            "fraction_positive": 0.14020873386432298,
+            "lower": 0.1,
+            "mean_predicted_score": 0.14598558939978812,
+            "rows": 7282,
+            "upper": 0.2
+          },
+          {
+            "fraction_positive": 0.23929631199660872,
+            "lower": 0.2,
+            "mean_predicted_score": 0.24619790919865162,
+            "rows": 4718,
+            "upper": 0.3
+          },
+          {
+            "fraction_positive": 0.33948582729070537,
+            "lower": 0.3,
+            "mean_predicted_score": 0.3468197232971218,
+            "rows": 3034,
+            "upper": 0.4
+          },
+          {
+            "fraction_positive": 0.4514991181657848,
+            "lower": 0.4,
+            "mean_predicted_score": 0.4461106719779764,
+            "rows": 2268,
+            "upper": 0.5
+          },
+          {
+            "fraction_positive": 0.5126825518831668,
+            "lower": 0.5,
+            "mean_predicted_score": 0.5439298913833371,
+            "rows": 1301,
+            "upper": 0.6
+          },
+          {
+            "fraction_positive": 0.6324655436447167,
+            "lower": 0.6,
+            "mean_predicted_score": 0.6405903636592987,
+            "rows": 653,
+            "upper": 0.7
+          },
+          {
+            "fraction_positive": 0.6896551724137931,
+            "lower": 0.7,
+            "mean_predicted_score": 0.7251775085398727,
+            "rows": 116,
+            "upper": 0.8
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.8,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 0.9
+          },
+          {
+            "fraction_positive": null,
+            "lower": 0.9,
+            "mean_predicted_score": null,
+            "rows": 0,
+            "upper": 1.0
+          }
+        ]
+      },
+      "model": {
+        "artifact": {
+          "bytes": 3884441,
+          "path": "models/harmonized-bmi-cdc-v2/uci_plus_cdc2019_bmi.joblib",
+          "sha256": "09956eea9c21bf9838443bd86114f1561d48ad767de8b5438d336812fcc2355b"
+        },
+        "calibration": {
+          "cv_folds": 5,
+          "fit_partition": "train_only",
+          "method": "sigmoid"
+        },
+        "cleaning_manifest": {
+          "bytes": 5660,
+          "path": "data/processed/harmonized-bmi-cdc-v2/cleaning_manifest.json",
+          "sha256": "66e3d33009422ded0d831645e893e4d7b1074e67b42ddc4e3ddc3fe15f3ff808"
+        },
+        "features": [
+          "GenHlth",
+          "Age",
+          "HighBP",
+          "HighChol",
+          "HeartDiseaseorAttack",
+          "NoDocbcCost",
+          "DiffWalk",
+          "CholCheck",
+          "BMI",
+          "Sex"
+        ],
+        "parameters": {
+          "max_iter": 100,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 40
+        },
+        "training_class_counts": {
+          "0": 417914,
+          "1": 83691
+        },
+        "training_rows": 501605,
+        "training_sources": {
+          "cdc_brfss_2019": 324029,
+          "uci_brfss_2015": 177576
+        }
+      },
+      "subgroups_at_fixed_threshold": {
+        "age": {
+          "18\u201339": {
+            "confusion": {
+              "fn": 177,
+              "fp": 94,
+              "tn": 5373,
+              "tp": 54
+            },
+            "false_negative_rate": 0.7662337662337663,
+            "false_positive_rate": 0.0171940735321017,
+            "positive_rows": 231,
+            "precision": 0.36486486486486486,
+            "prevalence": 0.04054054054054054,
+            "recall": 0.23376623376623376,
+            "rows": 5698
+          },
+          "40\u201359": {
+            "confusion": {
+              "fn": 597,
+              "fp": 1939,
+              "tn": 10229,
+              "tp": 1034
+            },
+            "false_negative_rate": 0.3660331085223789,
+            "false_positive_rate": 0.15935239973701512,
+            "positive_rows": 1631,
+            "precision": 0.34779683821056173,
+            "prevalence": 0.11819697079498515,
+            "recall": 0.6339668914776211,
+            "rows": 13799
+          },
+          "60+": {
+            "confusion": {
+              "fn": 1005,
+              "fp": 5253,
+              "tn": 9150,
+              "tp": 3147
+            },
+            "false_negative_rate": 0.2420520231213873,
+            "false_positive_rate": 0.3647156842324516,
+            "positive_rows": 4152,
+            "precision": 0.37464285714285717,
+            "prevalence": 0.22376717865804366,
+            "recall": 0.7579479768786127,
+            "rows": 18555
+          }
+        },
+        "sex": {
+          "female": {
+            "confusion": {
+              "fn": 962,
+              "fp": 3887,
+              "tn": 14443,
+              "tp": 2220
+            },
+            "false_negative_rate": 0.3023255813953488,
+            "false_positive_rate": 0.21205673758865248,
+            "positive_rows": 3182,
+            "precision": 0.3635172752579008,
+            "prevalence": 0.14791744142804017,
+            "recall": 0.6976744186046512,
+            "rows": 21512
+          },
+          "male": {
+            "confusion": {
+              "fn": 817,
+              "fp": 3399,
+              "tn": 10309,
+              "tp": 2015
+            },
+            "false_negative_rate": 0.2884887005649718,
+            "false_positive_rate": 0.247957397140356,
+            "positive_rows": 2832,
+            "precision": 0.3721832286664204,
+            "prevalence": 0.17122128174123338,
+            "recall": 0.7115112994350282,
+            "rows": 16540
+          }
+        }
+      },
+      "threshold": {
+        "precision": 0.3675896189566878,
+        "recall": 0.7041902228134354,
+        "recall_floor_met": true,
+        "threshold": 0.21
+      }
+    }
+  },
+  "inputs": {
+    "cleaning_manifest": {
+      "bytes": 5660,
+      "path": "data/processed/harmonized-bmi-cdc-v2/cleaning_manifest.json",
+      "sha256": "66e3d33009422ded0d831645e893e4d7b1074e67b42ddc4e3ddc3fe15f3ff808"
+    },
+    "code_sha256": "88bcf26f0d698fa00fce65a216d455be3b074b6d91896d495b87258b83437acc",
+    "configuration": {
+      "bytes": 2992,
+      "path": "config/experiment_train.yaml",
+      "sha256": "cd511f965581fd54f5b6c689e176be5b0e8094f73b33cc2a672536e762cedea1"
+    },
+    "control_report": {
+      "bytes": 8890,
+      "path": "reports/harmonized-bmi-cdc-v2/validation.json",
+      "sha256": "400ca0cf208202f71ae0206412fc8a72e74f45ccf35c9d706caa55d33b0022a0"
+    },
+    "parameters": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 40
+    },
+    "selection_candidates": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age"
+    ],
+    "selection_parameters": {
+      "max_iter": 50,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 40
+    },
+    "selection_sample": 24000,
+    "split": {
+      "bytes": 3521,
+      "path": "data/processed/split_manifest.json",
+      "sha256": "ad61795e02987caa44436a01443b6f50deb3051cc542f07607e0e6df6acf58c2"
+    }
+  },
+  "partition": "corrected UCI validation only"
+}
